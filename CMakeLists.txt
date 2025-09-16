@@ -11,6 +11,8 @@ qt_add_executable(ComplexCalculator
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    complexnumber.h complexnumber.cpp
+    expressionparser.h expressionparser.cpp
 )
 
 target_link_libraries(ComplexCalculator
