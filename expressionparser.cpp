@@ -34,8 +34,10 @@ QStringList ExpressionParser::tokenize(const QString &expr)
     QStringList tokens;
     QString buffer;
 
-    auto flushBuffer = [&]() {
-        if (!buffer.isEmpty()) {
+    auto flushBuffer = [&]()
+    {
+        if (!buffer.isEmpty())
+        {
             tokens.append(buffer);
             buffer.clear();
         }
@@ -113,6 +115,34 @@ QStringList ExpressionParser::tokenize(const QString &expr)
             continue;
         }
 
+        // Если находим '-' и он унарный
+        if (c == '-' && (i == 0 || input[i - 1] == '(' || isOperator(QString(input[i - 1]))))
+        {
+            // проверяем, что дальше число
+            if (i + 1 < input.size() && (input[i + 1].isDigit() || input[i + 1] == '.'))
+            {
+                // собираем число
+                QString num;
+                num.append('-');
+                int j = i + 1;
+                while (j < input.size() && (input[j].isDigit() || input[j] == '.'))
+                {
+                    num.append(input[j]);
+                    ++j;
+                }
+                tokens.append(num);
+                i = j - 1;
+                continue;
+            }
+            else
+            {
+                // если после '-' не число, то превратить в 0 -
+                tokens.append("0");
+                tokens.append("-");
+                continue;
+            }
+        }
+
         // ------------------- операторы -------------------
         if (isOperator(QString(c)))
         {
@@ -126,7 +156,6 @@ QStringList ExpressionParser::tokenize(const QString &expr)
 
     return tokens;
 }
-
 
 // ---------------------- Вспомогательная: является ли токеном вида "2i", "-i", "+3.5i" ----------------------
 bool ExpressionParser::isImaginaryLiteral(const QString &token)
@@ -212,7 +241,8 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
         {
             bool ok = false;
             double v = token.toDouble(&ok);
-            if (!ok) {
+            if (!ok)
+            {
                 qDebug() << "[evalRPN] failed to parse number:" << token;
                 return ComplexNumber(NAN, NAN);
             }
@@ -228,15 +258,19 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
         {
             QString coef = token.left(token.size() - 1); // убрать 'i'
             double c = 0.0;
-            if (coef.isEmpty() || coef == "+") c = 1.0;
-            else if (coef == "-") c = -1.0;
-            else c = coef.toDouble();
+            if (coef.isEmpty() || coef == "+")
+                c = 1.0;
+            else if (coef == "-")
+                c = -1.0;
+            else
+                c = coef.toDouble();
             stack.push(ComplexNumber(0.0, c));
         }
         // операторы
         else if (isOperator(token))
         {
-            if (stack.size() < 2) {
+            if (stack.size() < 2)
+            {
                 qDebug() << "[evalRPN] not enough operands for operator" << token << "stack size =" << stack.size();
                 return ComplexNumber(NAN, NAN);
             }
@@ -245,17 +279,22 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
             ComplexNumber a = stack.pop();
             ComplexNumber result;
 
-            if (token == "+") result = a.add(b);
-            else if (token == "-") result = a.subtract(b);
-            else if (token == "*") result = a.multiply(b);
-            else if (token == "/") result = a.divide(b);
+            if (token == "+")
+                result = a.add(b);
+            else if (token == "-")
+                result = a.subtract(b);
+            else if (token == "*")
+                result = a.multiply(b);
+            else if (token == "/")
+                result = a.divide(b);
 
             stack.push(result);
         }
         // функции
         else if (isFunction(token))
         {
-            if (stack.isEmpty()) {
+            if (stack.isEmpty())
+            {
                 qDebug() << "[evalRPN] function with empty stack:" << token;
                 return ComplexNumber(NAN, NAN);
             }
@@ -269,14 +308,14 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
         }
     }
 
-    if (stack.isEmpty()) {
+    if (stack.isEmpty())
+    {
         qDebug() << "[evalRPN] final stack empty";
         return ComplexNumber(NAN, NAN);
     }
 
     return stack.top();
 }
-
 
 // ---------------------- Вспомогательные ----------------------
 int ExpressionParser::precedence(const QString &op)
