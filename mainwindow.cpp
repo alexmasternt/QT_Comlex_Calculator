@@ -7,11 +7,14 @@
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "expressionparser.h"   // на случай, если нужен тип
+#include "complexnumber.h"     // тоже на случай
 #include <QMessageBox>
+#include <QDebug>
+#include <cmath> // для std::isnan
 
 MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+    : QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
     connectSignals();
@@ -27,7 +30,7 @@ MainWindow::~MainWindow()
 
 void MainWindow::connectSignals()
 {
-    // Цифры
+    // Цифры и "i"
     connect(ui->pushButton_0, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
     connect(ui->pushButton_1, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
     connect(ui->pushButton_2, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
@@ -38,12 +41,20 @@ void MainWindow::connectSignals()
     connect(ui->pushButton_7, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
     connect(ui->pushButton_8, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
     connect(ui->pushButton_9, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
+    connect(ui->pushButton_i, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
 
     // Операторы
     connect(ui->pushButton_Plus, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
     connect(ui->pushButton_Minus, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
     connect(ui->pushButton_Multiplication, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
     connect(ui->pushButton_Division, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
+    connect(ui->pushButton_Power, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
+
+// Функции
+    connect(ui->pushButton_Modulus, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
+connect(ui->pushButton_Conjugate, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
+connect(ui->pushButton_Argument, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
+
 
     // Дополнительно
     connect(ui->pushButton_decimal, &QPushButton::clicked, this, &MainWindow::onDecimalClicked);
@@ -58,17 +69,33 @@ void MainWindow::connectSignals()
 
 void MainWindow::onDigitClicked()
 {
-    QPushButton *button = qobject_cast<QPushButton*>(sender());
-    if (!button) return;
+    QPushButton *button = qobject_cast<QPushButton *>(sender());
+    if (!button)
+        return;
     ui->expressionLine->insert(button->text());
 }
 
 void MainWindow::onOperatorClicked()
 {
-    QPushButton *button = qobject_cast<QPushButton*>(sender());
-    if (!button) return;
+    QPushButton *button = qobject_cast<QPushButton *>(sender());
+    if (!button)
+        return;
     ui->expressionLine->insert(button->text());
 }
+
+void MainWindow::onFunctionClicked()
+{
+    QPushButton *button = qobject_cast<QPushButton*>(sender()); //
+    if (!button) return;
+
+    QString func = button->text(); // "conj", "arg", "|z|"
+
+    // Преобразуем текст кнопки в стандартное имя функции для парсера
+     if(func == "|z|") func = "abs";
+    else func = func.toLower();
+    ui->expressionLine->insert(func + "(");
+}
+
 
 void MainWindow::onDecimalClicked()
 {
@@ -78,17 +105,21 @@ void MainWindow::onDecimalClicked()
 void MainWindow::onPlusMinusClicked()
 {
     QString text = ui->expressionLine->text();
-    if (text.isEmpty()) {
+    if (text.isEmpty())
+    {
         ui->expressionLine->setText("-");
         return;
     }
 
     // Меняем знак последнего числа
     int i = text.length() - 1;
-    while (i >= 0 && (text[i].isDigit() || text[i] == '.')) i--;
+    while (i >= 0 && (text[i].isDigit() || text[i] == '.'))
+        i--;
 
-    if (i >= 0 && text[i] == '-') text.remove(i, 1);
-    else text.insert(i + 1, "-");
+    if (i >= 0 && text[i] == '-')
+        text.remove(i, 1);
+    else
+        text.insert(i + 1, "-");
 
     ui->expressionLine->setText(text);
 }
@@ -101,15 +132,34 @@ void MainWindow::onClearClicked()
 
 void MainWindow::onCalculateClicked()
 {
-    QString expression = ui->expressionLine->text();
+  QString expression = ui->expressionLine->text();
+    qDebug() << "[DEBUG] Input expression:" << expression;
 
-    try {
-        ComplexNumber result = parser.evaluate(expression); // 🔹 передаем QString напрямую
-        ui->resultLine->setText(result.toString()); // теперь ответ в отдельном поле
+    try
+    {
+        // --- 1) Передаём QString (не std::string) в evaluate()
+        ComplexNumber result = parser.evaluate(expression);
 
+        // --- 2) Используем публичные поля real / imag (или добавьте геттеры в ComplexNumber)
+        qDebug() << "[DEBUG] Parsed result real =" << result.real << " imag =" << result.imag;
+
+        // проверка на NaN
+        if (std::isnan(result.real) || std::isnan(result.imag))
+        {
+            ui->resultLine->setText("Ошибка в выражении");
+            qDebug() << "[DEBUG] Result is NaN";
+        }
+        else
+        {
+            // --- 3) Выводим строковое представление; toString() должно возвращать QString
+            ui->resultLine->setText(result.toString());
+            qDebug() << "[DEBUG] Output (toString):" << result.toString();
+        }
     }
-    catch (const std::exception &ex) {
+    catch (const std::exception &ex)
+    {
         QMessageBox::warning(this, "Ошибка", ex.what());
+        qDebug() << "[DEBUG] Exception:" << ex.what();
     }
 }
 

@@ -33,6 +33,7 @@ private slots:
     void onPlusMinusClicked();   ///< ±
     void onClearClicked();       ///< AC
     void onCalculateClicked();   ///< =
+    void onFunctionClicked();
 
 private:
     Ui::MainWindow *ui;

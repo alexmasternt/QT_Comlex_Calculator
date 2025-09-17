@@ -3,21 +3,25 @@
  *
  * Реализация ExpressionParser — парсинг выражений
  * и вычисление комплексных чисел.
- *
  */
 
 #include "expressionparser.h"
 #include <QRegularExpression>
 #include <QDebug>
+#include <cmath>
 
 // Конструктор
 ExpressionParser::ExpressionParser() {}
 
-// Главный метод
+// ---------------------- Главный метод ----------------------
 ComplexNumber ExpressionParser::evaluate(const QString &expression)
 {
     QStringList tokens = tokenize(expression);
     QStringList rpn = toRPN(tokens);
+
+    qDebug() << "Tokens:" << tokens;
+    qDebug() << "RPN:" << rpn;
+
     return evalRPN(rpn);
 }
 
@@ -28,36 +32,44 @@ QStringList ExpressionParser::tokenize(const QString &expr)
     input.remove(" "); // убираем пробелы
 
     QStringList tokens;
-    QString number;
+    QString buffer;
 
     for (int i = 0; i < input.size(); i++)
     {
         QChar c = input[i];
 
-        if (c.isDigit() || c == '.')
+        if (c.isLetter())
         {
-            number.append(c);
+            buffer.append(c);
+            // если набрали слово (например "abs"), сохраняем его
+            if (i + 1 == input.size() || !input[i + 1].isLetter())
+            {
+                tokens.append(buffer);
+                buffer.clear();
+            }
+        }
+        else if (c.isDigit() || c == '.')
+        {
+            buffer.append(c);
+            if (i + 1 == input.size() || !(input[i + 1].isDigit() || input[i + 1] == '.'))
+            {
+                tokens.append(buffer);
+                buffer.clear();
+            }
         }
         else
         {
-            if (!number.isEmpty())
+            if (!buffer.isEmpty())
             {
-                tokens.append(number);
-                number.clear();
+                tokens.append(buffer);
+                buffer.clear();
             }
-            if (c == 'i')
-            {
-                tokens.append("i");
-            }
-            else
-            {
-                tokens.append(QString(c));
-            }
+            tokens.append(QString(c));
         }
     }
 
-    if (!number.isEmpty())
-        tokens.append(number);
+    if (!buffer.isEmpty())
+        tokens.append(buffer);
 
     return tokens;
 }
@@ -74,9 +86,14 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
         {
             output.append(token);
         }
+        else if (isFunction(token))
+        {
+            ops.push(token);
+        }
         else if (isOperator(token))
         {
-            while (!ops.isEmpty() && isOperator(ops.top()) &&
+            while (!ops.isEmpty() &&
+                   (isOperator(ops.top()) || isFunction(ops.top())) &&
                    precedence(ops.top()) >= precedence(token))
             {
                 output.append(ops.pop());
@@ -95,6 +112,12 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
             }
             if (!ops.isEmpty() && ops.top() == "(")
                 ops.pop();
+
+            // если сверху функция — добавляем её
+            if (!ops.isEmpty() && isFunction(ops.top()))
+            {
+                output.append(ops.pop());
+            }
         }
     }
 
@@ -132,16 +155,20 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
             ComplexNumber a = stack.pop();
             ComplexNumber result;
 
-            if (token == "+")
-                result = a.add(b);
-            else if (token == "-")
-                result = a.subtract(b);
-            else if (token == "*")
-                result = a.multiply(b);
-            else if (token == "/")
-                result = a.divide(b);
+            if (token == "+") result = a.add(b);
+            else if (token == "-") result = a.subtract(b);
+            else if (token == "*") result = a.multiply(b);
+            else if (token == "/") result = a.divide(b);
 
             stack.push(result);
+        }
+        else if (isFunction(token))
+        {
+            if (stack.isEmpty())
+                return ComplexNumber(NAN, NAN);
+
+            ComplexNumber a = stack.pop();
+            stack.push(applyFunction(token, a));
         }
     }
 
@@ -151,10 +178,9 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
 // ---------------------- Вспомогательные ----------------------
 int ExpressionParser::precedence(const QString &op)
 {
-    if (op == "+" || op == "-")
-        return 1;
-    if (op == "*" || op == "/")
-        return 2;
+    if (op == "+" || op == "-") return 1;
+    if (op == "*" || op == "/") return 2;
+    if (isFunction(op)) return 3; // функции приоритетнее
     return 0;
 }
 
@@ -168,4 +194,18 @@ bool ExpressionParser::isNumber(const QString &token)
     bool ok;
     token.toDouble(&ok);
     return ok;
+}
+
+bool ExpressionParser::isFunction(const QString &token)
+{
+    return token == "abs" || token == "conj" || token == "arg";
+}
+
+// ---------------------- Применение функций ----------------------
+ComplexNumber ExpressionParser::applyFunction(const QString &func, const ComplexNumber &a)
+{
+    if (func == "abs") return ComplexNumber(a.modulus(), 0.0);
+    if (func == "arg") return ComplexNumber(a.argument(), 0.0);
+    if (func == "conj") return a.conjugate();
+    return ComplexNumber(NAN, NAN);
 }

@@ -1,18 +1,8 @@
-/*
- * expressionparser.h
- *
- * Класс ExpressionParser для разбора и вычисления выражений
- * с комплексными числами. Поддерживает операции:
- * +, -, *, /, скобки, а также мнимую единицу i.
- *
- */
-
 #ifndef EXPRESSIONPARSER_H
 #define EXPRESSIONPARSER_H
 
 #include <QString>
 #include <QStringList>
-#include <QVector>
 #include <QStack>
 #include "complexnumber.h"
 
@@ -21,18 +11,23 @@ class ExpressionParser
 public:
     ExpressionParser();
 
-    // Главный метод: принимает строку и возвращает результат
+    // Главный метод
     ComplexNumber evaluate(const QString &expression);
 
 private:
-    // Вспомогательные методы
-    QStringList tokenize(const QString &expr);     // Разбить строку на токены
-    QStringList toRPN(const QStringList &tokens);  // Перевести в обратную польскую запись
-    ComplexNumber evalRPN(const QStringList &rpn); // Вычислить выражение в ОПЗ
+    // Этапы обработки
+    QStringList tokenize(const QString &expr);
+    QStringList toRPN(const QStringList &tokens);
+    ComplexNumber evalRPN(const QStringList &rpn);
 
-    int precedence(const QString &op);     // Приоритет операторов
-    bool isOperator(const QString &token); // Проверка, оператор ли
-    bool isNumber(const QString &token);   // Проверка, число ли
+    // Вспомогательные
+    int precedence(const QString &op);
+    bool isOperator(const QString &token);
+    bool isNumber(const QString &token);
+    bool isFunction(const QString &token);
+
+    // Применение функции
+    ComplexNumber applyFunction(const QString &func, const ComplexNumber &a);
 };
 
 #endif // EXPRESSIONPARSER_H

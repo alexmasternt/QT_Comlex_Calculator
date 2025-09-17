@@ -9,9 +9,15 @@
  */
 
 #include "complexnumber.h"
+#include <QDebug>
 
 // Конструктор
-ComplexNumber::ComplexNumber(double r, double i) : real(r), imag(i) {}
+ComplexNumber::ComplexNumber(double r, double i) : real(r), imag(i)
+{
+    qDebug() << "Создано комплексное число:"
+             << "Real =" << real
+             << "Imag =" << imag;
+}
 
 // Сложение
 ComplexNumber ComplexNumber::add(const ComplexNumber &other) const
@@ -63,6 +69,19 @@ double ComplexNumber::argument() const
 ComplexNumber ComplexNumber::conjugate() const
 {
     return ComplexNumber(real, -imag);
+}
+
+ComplexNumber ComplexNumber::power(int n) const
+{
+    // Используем тригонометрическую форму: z = r * (cos φ + i sin φ)
+    double r = modulus();
+    double phi = argument();
+
+    double r_pow = std::pow(r, n);
+    double cos_part = std::cos(n * phi);
+    double sin_part = std::sin(n * phi);
+
+    return ComplexNumber(r_pow * cos_part, r_pow * sin_part);
 }
 
 // Строковое представление
