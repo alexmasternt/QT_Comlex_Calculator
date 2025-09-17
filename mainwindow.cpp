@@ -7,8 +7,8 @@
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
-#include "expressionparser.h"   // на случай, если нужен тип
-#include "complexnumber.h"     // тоже на случай
+#include "expressionparser.h" // на случай, если нужен тип
+#include "complexnumber.h"    // тоже на случай
 #include <QMessageBox>
 #include <QDebug>
 #include <cmath> // для std::isnan
@@ -50,11 +50,10 @@ void MainWindow::connectSignals()
     connect(ui->pushButton_Division, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
     connect(ui->pushButton_Power, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
 
-// Функции
+    // Функции
     connect(ui->pushButton_Modulus, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
-connect(ui->pushButton_Conjugate, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
-connect(ui->pushButton_Argument, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
-
+    connect(ui->pushButton_Conjugate, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
+    connect(ui->pushButton_Argument, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
 
     // Дополнительно
     connect(ui->pushButton_decimal, &QPushButton::clicked, this, &MainWindow::onDecimalClicked);
@@ -85,17 +84,19 @@ void MainWindow::onOperatorClicked()
 
 void MainWindow::onFunctionClicked()
 {
-    QPushButton *button = qobject_cast<QPushButton*>(sender()); //
-    if (!button) return;
+    QPushButton *button = qobject_cast<QPushButton *>(sender()); //
+    if (!button)
+        return;
 
     QString func = button->text(); // "conj", "arg", "|z|"
 
     // Преобразуем текст кнопки в стандартное имя функции для парсера
-     if(func == "|z|") func = "abs";
-    else func = func.toLower();
+    if (func == "|z|")
+        func = "abs";
+    else
+        func = func.toLower();
     ui->expressionLine->insert(func + "(");
 }
-
 
 void MainWindow::onDecimalClicked()
 {
@@ -132,7 +133,7 @@ void MainWindow::onClearClicked()
 
 void MainWindow::onCalculateClicked()
 {
-  QString expression = ui->expressionLine->text();
+    QString expression = ui->expressionLine->text();
     qDebug() << "[DEBUG] Input expression:" << expression;
 
     try
@@ -162,4 +163,3 @@ void MainWindow::onCalculateClicked()
         qDebug() << "[DEBUG] Exception:" << ex.what();
     }
 }
-

@@ -15,7 +15,10 @@
 #include "complexnumber.h"
 
 QT_BEGIN_NAMESPACE
-namespace Ui { class MainWindow; }
+namespace Ui
+{
+    class MainWindow;
+}
 QT_END_NAMESPACE
 
 class MainWindow : public QMainWindow
@@ -27,19 +30,19 @@ public:
     ~MainWindow();
 
 private slots:
-    void onDigitClicked();       ///< Цифры 0–9
-    void onOperatorClicked();    ///< + - * /
-    void onDecimalClicked();     ///< .
-    void onPlusMinusClicked();   ///< ±
-    void onClearClicked();       ///< AC
-    void onCalculateClicked();   ///< =
+    void onDigitClicked();     ///< Цифры 0–9
+    void onOperatorClicked();  ///< + - * /
+    void onDecimalClicked();   ///< .
+    void onPlusMinusClicked(); ///< ±
+    void onClearClicked();     ///< AC
+    void onCalculateClicked(); ///< =
     void onFunctionClicked();
 
 private:
     Ui::MainWindow *ui;
-    ExpressionParser parser;     ///< Парсер выражений
+    ExpressionParser parser; ///< Парсер выражений
 
-    void connectSignals();       ///< Соединение сигналов и слотов
+    void connectSignals(); ///< Соединение сигналов и слотов
 };
 
 #endif // MAINWINDOW_H

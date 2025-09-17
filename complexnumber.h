@@ -29,10 +29,10 @@ public:
     ComplexNumber divide(const ComplexNumber &other) const;
 
     // Дополнительные функции
-    double modulus() const;          // |z|
-    double argument() const;         // arg(z)
-    ComplexNumber conjugate() const; // сопряжённое
-    ComplexNumber power(int n) const;    // z^n
+    double modulus() const;           // |z|
+    double argument() const;          // arg(z)
+    ComplexNumber conjugate() const;  // сопряжённое
+    ComplexNumber power(int n) const; // z^n
 
     // Вспомогательные
     QString toString() const; // строковое представление
