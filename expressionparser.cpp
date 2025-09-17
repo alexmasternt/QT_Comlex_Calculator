@@ -34,10 +34,8 @@ QStringList ExpressionParser::tokenize(const QString &expr)
     QStringList tokens;
     QString buffer;
 
-    auto flushBuffer = [&]()
-    {
-        if (!buffer.isEmpty())
-        {
+    auto flushBuffer = [&]() {
+        if (!buffer.isEmpty()) {
             tokens.append(buffer);
             buffer.clear();
         }
@@ -47,132 +45,88 @@ QStringList ExpressionParser::tokenize(const QString &expr)
     {
         QChar c = input[i];
 
-        // обработка возможного унарного +/- (подписываем число, i или преобразуем -( ... ) -> 0 - ( ... ))
-        if (c == '+' || c == '-')
-        {
-            bool unary = false;
-            if (i == 0)
-                unary = true;
-            else
-            {
-                QChar prev = input[i - 1];
-                if (prev == '(' || prev == '+' || prev == '-' || prev == '*' || prev == '/' || prev == ',')
-                    unary = true;
-            }
-
-            if (unary)
-            {
-                // смотрим что идёт дальше
-                if (i + 1 < input.size())
-                {
-                    QChar nxt = input[i + 1];
-
-                    // знак перед числом (включая возможный trailing 'i')
-                    if (nxt.isDigit() || nxt == '.')
-                    {
-                        QString num;
-                        num.append(c); // знак
-                        int j = i + 1;
-                        while (j < input.size() && (input[j].isDigit() || input[j] == '.'))
-                        {
-                            num.append(input[j]);
-                            ++j;
-                        }
-                        if (j < input.size() && input[j] == 'i')
-                        {
-                            num.append('i');
-                            ++j;
-                        }
-                        tokens.append(num);
-                        i = j - 1;
-                        continue;
-                    }
-
-                    // знак перед 'i' -> "+i" / "-i"
-                    if (nxt == 'i')
-                    {
-                        QString num;
-                        num.append(c);
-                        num.append('i');
-                        tokens.append(num);
-                        ++i; // потребляем 'i'
-                        continue;
-                    }
-
-                    // знак перед '(' или перед функцией: делаем "0", "-" чтобы превратить унарный в бинарный
-                    if (nxt == '(' || nxt.isLetter())
-                    {
-                        if (c == '-')
-                        {
-                            tokens.append("0");
-                            tokens.append("-");
-                        }
-                        // если '+' — просто игнорируем (плюс перед скобкой ничего не меняет)
-                        continue;
-                    }
-
-                    // иначе — считаем это бинарным (fallback)
-                }
-                // если знак в конце — добавляем как оператор (необычный случай)
-                flushBuffer();
-                tokens.append(QString(c));
-                continue;
-            }
-            else
-            {
-                // бинарный +/-
-                flushBuffer();
-                tokens.append(QString(c));
-                continue;
-            }
-        }
-
-        // число (включая возможный trailing 'i')
+        // ------------------- числа -------------------
         if (c.isDigit() || c == '.')
         {
             QString num;
             int j = i;
             while (j < input.size() && (input[j].isDigit() || input[j] == '.'))
-            {
-                num.append(input[j]);
-                ++j;
-            }
+                num.append(input[j++]);
+
+            // если после числа 'i' → 2i
             if (j < input.size() && input[j] == 'i')
             {
                 num.append('i');
                 ++j;
             }
+
+            // если перед числом был 'i' без оператора → i5
+            if (!tokens.isEmpty() && tokens.last() == "i")
+            {
+                tokens.pop_back();
+                num.append('i'); // i5 → 5i
+            }
+
             tokens.append(num);
             i = j - 1;
             continue;
         }
 
-        // буквы (функции или 'i' как отдельный токен)
+        // ------------------- буквы -------------------
         if (c.isLetter())
         {
             QString word;
             int j = i;
             while (j < input.size() && input[j].isLetter())
+                word.append(input[j++]);
+
+            // поддержка i перед скобкой или числом → i(...) или i5
+            if (word == "i" && !tokens.isEmpty())
             {
-                word.append(input[j]);
-                ++j;
+                QString last = tokens.last();
+                if (!isOperator(last) && last != "(") // перед i число или ')' → вставляем '*'
+                    tokens.append("*");
             }
+
             tokens.append(word);
             i = j - 1;
             continue;
         }
 
-        // прочие символы: скобки, операторы и т.д.
-        flushBuffer();
+        // ------------------- скобки -------------------
+        if (c == '(')
+        {
+            // если перед '(' число или ')' или 'i' → вставляем '*'
+            if (!tokens.isEmpty())
+            {
+                QString last = tokens.last();
+                if (!isOperator(last) && last != "(")
+                    tokens.append("*");
+            }
+            tokens.append("(");
+            continue;
+        }
+
+        if (c == ')')
+        {
+            tokens.append(")");
+            continue;
+        }
+
+        // ------------------- операторы -------------------
+        if (isOperator(QString(c)))
+        {
+            tokens.append(QString(c));
+            continue;
+        }
+
+        // ------------------- неизвестные -------------------
         tokens.append(QString(c));
     }
 
-    // остаток
-    if (!buffer.isEmpty())
-        tokens.append(buffer);
-
     return tokens;
 }
+
 
 // ---------------------- Вспомогательная: является ли токеном вида "2i", "-i", "+3.5i" ----------------------
 bool ExpressionParser::isImaginaryLiteral(const QString &token)
