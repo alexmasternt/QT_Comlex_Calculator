@@ -29,49 +29,144 @@ ComplexNumber ExpressionParser::evaluate(const QString &expression)
 QStringList ExpressionParser::tokenize(const QString &expr)
 {
     QString input = expr;
-    input.remove(" "); // убираем пробелы
+    input.remove(' '); // убираем пробелы
 
     QStringList tokens;
     QString buffer;
 
-    for (int i = 0; i < input.size(); i++)
+    auto flushBuffer = [&]() {
+        if (!buffer.isEmpty()) {
+            tokens.append(buffer);
+            buffer.clear();
+        }
+    };
+
+    for (int i = 0; i < input.size(); ++i)
     {
         QChar c = input[i];
 
+        // обработка возможного унарного +/- (подписываем число, i или преобразуем -( ... ) -> 0 - ( ... ))
+        if (c == '+' || c == '-')
+        {
+            bool unary = false;
+            if (i == 0) unary = true;
+            else {
+                QChar prev = input[i-1];
+                if (prev == '(' || prev == '+' || prev == '-' || prev == '*' || prev == '/' || prev == ',')
+                    unary = true;
+            }
+
+            if (unary)
+            {
+                // смотрим что идёт дальше
+                if (i + 1 < input.size())
+                {
+                    QChar nxt = input[i+1];
+
+                    // знак перед числом (включая возможный trailing 'i')
+                    if (nxt.isDigit() || nxt == '.')
+                    {
+                        QString num;
+                        num.append(c); // знак
+                        int j = i + 1;
+                        while (j < input.size() && (input[j].isDigit() || input[j] == '.')) {
+                            num.append(input[j]);
+                            ++j;
+                        }
+                        if (j < input.size() && input[j] == 'i') { num.append('i'); ++j; }
+                        tokens.append(num);
+                        i = j - 1;
+                        continue;
+                    }
+
+                    // знак перед 'i' -> "+i" / "-i"
+                    if (nxt == 'i')
+                    {
+                        QString num;
+                        num.append(c);
+                        num.append('i');
+                        tokens.append(num);
+                        ++i; // потребляем 'i'
+                        continue;
+                    }
+
+                    // знак перед '(' или перед функцией: делаем "0", "-" чтобы превратить унарный в бинарный
+                    if (nxt == '(' || nxt.isLetter())
+                    {
+                        if (c == '-') {
+                            tokens.append("0");
+                            tokens.append("-");
+                        }
+                        // если '+' — просто игнорируем (плюс перед скобкой ничего не меняет)
+                        continue;
+                    }
+
+                    // иначе — считаем это бинарным (fallback)
+                }
+                // если знак в конце — добавляем как оператор (необычный случай)
+                flushBuffer();
+                tokens.append(QString(c));
+                continue;
+            }
+            else
+            {
+                // бинарный +/-
+                flushBuffer();
+                tokens.append(QString(c));
+                continue;
+            }
+        }
+
+        // число (включая возможный trailing 'i')
+        if (c.isDigit() || c == '.')
+        {
+            QString num;
+            int j = i;
+            while (j < input.size() && (input[j].isDigit() || input[j] == '.')) {
+                num.append(input[j]);
+                ++j;
+            }
+            if (j < input.size() && input[j] == 'i') { num.append('i'); ++j; }
+            tokens.append(num);
+            i = j - 1;
+            continue;
+        }
+
+        // буквы (функции или 'i' как отдельный токен)
         if (c.isLetter())
         {
-            buffer.append(c);
-            // если набрали слово (например "abs"), сохраняем его
-            if (i + 1 == input.size() || !input[i + 1].isLetter())
-            {
-                tokens.append(buffer);
-                buffer.clear();
+            QString word;
+            int j = i;
+            while (j < input.size() && input[j].isLetter()) {
+                word.append(input[j]);
+                ++j;
             }
+            tokens.append(word);
+            i = j - 1;
+            continue;
         }
-        else if (c.isDigit() || c == '.')
-        {
-            buffer.append(c);
-            if (i + 1 == input.size() || !(input[i + 1].isDigit() || input[i + 1] == '.'))
-            {
-                tokens.append(buffer);
-                buffer.clear();
-            }
-        }
-        else
-        {
-            if (!buffer.isEmpty())
-            {
-                tokens.append(buffer);
-                buffer.clear();
-            }
-            tokens.append(QString(c));
-        }
+
+        // прочие символы: скобки, операторы и т.д.
+        flushBuffer();
+        tokens.append(QString(c));
     }
 
+    // остаток
     if (!buffer.isEmpty())
         tokens.append(buffer);
 
     return tokens;
+}
+
+// ---------------------- Вспомогательная: является ли токеном вида "2i", "-i", "+3.5i" ----------------------
+bool ExpressionParser::isImaginaryLiteral(const QString &token)
+{
+    if (!token.endsWith('i')) return false;
+    QString coef = token.left(token.size() - 1); // всё кроме последнего 'i'
+    if (coef.isEmpty() || coef == "+" || coef == "-") return true;
+    bool ok = false;
+    coef.toDouble(&ok);
+    return ok;
 }
 
 // ---------------------- Перевод в обратную польскую запись ----------------------
@@ -82,7 +177,7 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
 
     for (const QString &token : tokens)
     {
-        if (isNumber(token) || token == "i")
+        if (isNumber(token) || token == "i" || isImaginaryLiteral(token))
         {
             output.append(token);
         }
@@ -113,11 +208,15 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
             if (!ops.isEmpty() && ops.top() == "(")
                 ops.pop();
 
-            // если сверху функция — добавляем её
             if (!ops.isEmpty() && isFunction(ops.top()))
             {
                 output.append(ops.pop());
             }
+        }
+        else
+        {
+            // неизвестный токен — просто добавим (или можно логировать)
+            output.append(token);
         }
     }
 
@@ -138,16 +237,32 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
     {
         if (isNumber(token))
         {
-            stack.push(ComplexNumber(token.toDouble(), 0));
+            bool ok = false;
+            double v = token.toDouble(&ok);
+            if (!ok) {
+                qDebug() << "[evalRPN] failed to parse number:" << token;
+                return ComplexNumber(NAN, NAN);
+            }
+            stack.push(ComplexNumber(v, 0.0));
         }
         else if (token == "i")
         {
-            stack.push(ComplexNumber(0, 1));
+            stack.push(ComplexNumber(0.0, 1.0));
+        }
+        else if (isImaginaryLiteral(token))
+        {
+            QString coef = token.left(token.size() - 1); // убрать 'i'
+            double c = 0.0;
+            if (coef.isEmpty() || coef == "+") c = 1.0;
+            else if (coef == "-") c = -1.0;
+            else c = coef.toDouble();
+            stack.push(ComplexNumber(0.0, c));
         }
         else if (isOperator(token))
         {
             if (stack.size() < 2)
             {
+                qDebug() << "[evalRPN] not enough operands for operator" << token << "stack size =" << stack.size();
                 return ComplexNumber(NAN, NAN);
             }
 
@@ -164,15 +279,26 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
         }
         else if (isFunction(token))
         {
-            if (stack.isEmpty())
+            if (stack.isEmpty()) {
+                qDebug() << "[evalRPN] function with empty stack:" << token;
                 return ComplexNumber(NAN, NAN);
-
+            }
             ComplexNumber a = stack.pop();
             stack.push(applyFunction(token, a));
         }
+        else
+        {
+            qDebug() << "[evalRPN] unknown token in RPN:" << token;
+            return ComplexNumber(NAN, NAN);
+        }
     }
 
-    return stack.isEmpty() ? ComplexNumber(NAN, NAN) : stack.top();
+    if (stack.isEmpty()) {
+        qDebug() << "[evalRPN] final stack empty";
+        return ComplexNumber(NAN, NAN);
+    }
+
+    return stack.top();
 }
 
 // ---------------------- Вспомогательные ----------------------

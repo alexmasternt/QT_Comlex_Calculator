@@ -26,6 +26,8 @@ private:
     bool isNumber(const QString &token);
     bool isFunction(const QString &token);
 
+    bool isImaginaryLiteral(const QString &token);
+
     // Применение функции
     ComplexNumber applyFunction(const QString &func, const ComplexNumber &a);
 };
