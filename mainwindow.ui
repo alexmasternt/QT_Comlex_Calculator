@@ -583,7 +583,7 @@ QPushButton#pushButton_9:disabled {
      </layout>
     </widget>
    </widget>
-   <widget class="QComboBox" name="comboBox">
+   <widget class="QComboBox" name="comboBox_form">
     <property name="geometry">
      <rect>
       <x>400</x>

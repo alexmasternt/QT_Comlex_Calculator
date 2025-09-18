@@ -64,6 +64,10 @@ void MainWindow::connectSignals()
     // Очистка и вычисление
     connect(ui->pushButton_AC, &QPushButton::clicked, this, &MainWindow::onClearClicked);
     connect(ui->btn_calculate, &QPushButton::clicked, this, &MainWindow::onCalculateClicked);
+
+    connect(ui->comboBox_form, QOverload<int>::of(&QComboBox::currentIndexChanged),
+        this, &MainWindow::updateResultForm);
+
 }
 
 // ------------------ Слоты ------------------
@@ -133,6 +137,25 @@ void MainWindow::onClearClicked()
     ui->resultLine->clear();
 }
 
+void MainWindow::updateResultForm()
+{
+    if (!lastResult.has_value()) // проверка, что результат уже есть
+        return;
+
+    QString output;
+    QString form = ui->comboBox_form->currentText();
+
+    if (form == "Алгебраическая")
+        output = lastResult->toAlgebraic();
+    else if (form == "Тригонометрическая")
+        output = lastResult->toTrigonometric();
+    else if (form == "Показательная")
+        output = lastResult->toExponential();
+
+    ui->resultLine->setText(output);
+}
+
+
 void MainWindow::onCalculateClicked()
 {
     QString expression = ui->expressionLine->text();
@@ -140,28 +163,32 @@ void MainWindow::onCalculateClicked()
 
     try
     {
-        // --- 1) Передаём QString (не std::string) в evaluate()
+        // --- 1) Вычисляем результат через ExpressionParser
         ComplexNumber result = parser.evaluate(expression);
 
-        // --- 2) Используем публичные поля real / imag (или добавьте геттеры в ComplexNumber)
-        qDebug() << "[DEBUG] Parsed result real =" << result.real << " imag =" << result.imag;
-
-        // проверка на NaN
+        // --- 2) Проверка на NaN
         if (std::isnan(result.real) || std::isnan(result.imag))
         {
             ui->resultLine->setText("Ошибка в выражении");
             qDebug() << "[DEBUG] Result is NaN";
+            lastResult.reset(); // очищаем прошлый результат
+            return;
         }
-        else
-        {
-            // --- 3) Выводим строковое представление; toString() должно возвращать QString
-            ui->resultLine->setText(result.toString());
-            qDebug() << "[DEBUG] Output (toString):" << result.toString();
-        }
+
+        // --- 3) Сохраняем результат для последующего обновления формы
+        lastResult = result;
+
+        // --- 4) Обновляем отображение в выбранной форме
+        updateResultForm();
+
+        // --- 5) Отладка
+        qDebug() << "[DEBUG] Parsed result real =" << result.real << " imag =" << result.imag;
+        qDebug() << "[DEBUG] Displayed output =" << ui->resultLine->text();
     }
     catch (const std::exception &ex)
     {
         QMessageBox::warning(this, "Ошибка", ex.what());
         qDebug() << "[DEBUG] Exception:" << ex.what();
+        lastResult.reset(); // очищаем прошлый результат
     }
 }

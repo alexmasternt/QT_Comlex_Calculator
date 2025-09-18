@@ -9,6 +9,8 @@
  */
 
 #include "complexnumber.h"
+#include <QRegularExpressionMatch>
+
 #include <QDebug>
 
 // Конструктор
@@ -90,3 +92,44 @@ QString ComplexNumber::toString() const
     QString sign = (imag >= 0) ? "+" : "";
     return QString::number(real) + sign + QString::number(imag) + "i";
 }
+
+static QString formatNumber(double value)
+{
+    // проверяем, целое ли число
+    if (qFuzzyCompare(value, static_cast<double>(static_cast<long long>(value)))) {
+        return QString::number(static_cast<long long>(value));
+    }
+    return QString::number(value, 'f', 2);
+}
+
+QString ComplexNumber::toAlgebraic() const
+{
+    QString reStr = formatNumber(real);
+    QString imStr = formatNumber(imag);
+
+    if (imag >= 0)
+        return QString("%1 + %2i").arg(reStr, imStr);
+    else
+        return QString("%1 - %2i").arg(reStr, formatNumber(-imag));
+}
+
+QString ComplexNumber::toTrigonometric() const
+{
+    double r = std::sqrt(real * real + imag * imag);
+    double phi = std::atan2(imag, real);
+
+    return QString("%1 (cos(%2) + i·sin(%2))")
+            .arg(formatNumber(r))
+            .arg(formatNumber(phi));
+}
+
+QString ComplexNumber::toExponential() const
+{
+    double r = std::sqrt(real * real + imag * imag);
+    double phi = std::atan2(imag, real);
+
+    return QString("%1·e^(i·%2)")
+            .arg(formatNumber(r))
+            .arg(formatNumber(phi));
+}
+

@@ -38,11 +38,17 @@ private slots:
     void onCalculateClicked(); ///< =
     void onFunctionClicked();
 
+    void updateResultForm();
+
+
 private:
     Ui::MainWindow *ui;
     ExpressionParser parser; ///< Парсер выражений
 
     void connectSignals(); ///< Соединение сигналов и слотов
+
+        // Хранит последний вычисленный результат
+    std::optional<ComplexNumber> lastResult;
 };
 
 #endif // MAINWINDOW_H
