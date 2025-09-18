@@ -49,6 +49,8 @@ void MainWindow::connectSignals()
     connect(ui->pushButton_Multiplication, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
     connect(ui->pushButton_Division, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
     connect(ui->pushButton_Power, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
+    connect(ui->pushButton_leftBracket, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
+    connect(ui->pushButton_rightBracket, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
 
     // Функции
     connect(ui->pushButton_Modulus, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
