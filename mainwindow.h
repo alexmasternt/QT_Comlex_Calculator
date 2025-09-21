@@ -11,8 +11,13 @@
 #include <QMainWindow>
 #include <QLineEdit>
 #include <QPushButton>
+#include <Qlabel>
+#include <QTableWidget>
+#include <QDockWidget>
+#include <QVBoxLayout>
 #include "expressionparser.h"
 #include "complexnumber.h"
+#include <optional>  // для std::optional
 
 QT_BEGIN_NAMESPACE
 namespace Ui
@@ -36,9 +41,9 @@ private slots:
     void onPlusMinusClicked(); ///< ±
     void onClearClicked();     ///< AC
     void onCalculateClicked(); ///< =
-    void onFunctionClicked();
+    void onFunctionClicked();///< conj, arg, abs
 
-    void updateResultForm();
+    void updateResultForm(); ///< Переключение формы результата
 
 
 private:
@@ -47,8 +52,23 @@ private:
 
     void connectSignals(); ///< Соединение сигналов и слотов
 
-        // Хранит последний вычисленный результат
+    // Хранит последний вычисленный результат
     std::optional<ComplexNumber> lastResult;
+
+    // Инициализация таблицы истории
+    void initHistoryDock();
+
+    // Добавление записи в историю
+    void addHistoryRecord(const QString &expression, const QString &result);
+
+    QDockWidget *dockHistory = nullptr;
+    QTableWidget *tableHistory = nullptr;
+    QLabel *emptyHistoryLabel = nullptr;
+    QPushButton *clearHistoryButton = nullptr;
+    QVBoxLayout *dockLayout = nullptr;
+
+protected:
+    bool eventFilter(QObject *obj, QEvent *event) override;
 };
 
 #endif // MAINWINDOW_H
