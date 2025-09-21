@@ -67,6 +67,10 @@ private:
     QPushButton *clearHistoryButton = nullptr;
     QVBoxLayout *dockLayout = nullptr;
 
+    void copyResultToClipboard();
+    void insertExampleFromClipboard();
+
+
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
 };

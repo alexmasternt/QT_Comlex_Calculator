@@ -24,9 +24,11 @@ MainWindow::MainWindow(QWidget *parent)
     connectSignals();
     initHistoryDock();
 
-
     // resultLine только для отображения
     ui->resultLine->setReadOnly(true);
+
+    // ui->pushButton_History->setText(QString::fromUtf8("📜"));
+    // ui->pushButton_Insert->setText(QString::fromUtf8("📥"));
 }
 
 MainWindow::~MainWindow()
@@ -75,10 +77,11 @@ void MainWindow::connectSignals()
             this, &MainWindow::updateResultForm);
 
     connect(ui->pushButton_History, &QPushButton::clicked, this, [=]()
-    {
-        if(dockHistory) dockHistory->setVisible(!dockHistory->isVisible());
-    });
+            {
+        if(dockHistory) dockHistory->setVisible(!dockHistory->isVisible()); });
 
+    connect(ui->pushButton_Copy, &QPushButton::clicked, this, &MainWindow::copyResultToClipboard);
+    connect(ui->pushButton_Insert, &QPushButton::clicked, this, &MainWindow::insertExampleFromClipboard);
 }
 
 // ------------------ Слоты ------------------
@@ -209,7 +212,7 @@ void MainWindow::onCalculateClicked()
 // ---------------- ИНИЦИАЛИЗАЦИЯ ВИДВИЖНОГО ВИДЖЕТА С ТАБЛИЦЕЙ ----------------
 void MainWindow::initHistoryDock()
 {
-       dockHistory = new QDockWidget("История", this);
+    dockHistory = new QDockWidget("История", this);
     dockHistory->setFeatures(QDockWidget::NoDockWidgetFeatures);
     dockHistory->setFixedHeight(220);
 
@@ -229,57 +232,59 @@ void MainWindow::initHistoryDock()
     qApp->installEventFilter(this);
 }
 
-
 // ---------------- ДОБАВЛЕНИЕ ЗАПИСИ ----------------
 void MainWindow::addHistoryRecord(const QString &expression, const QString &result)
 {
-    if(!tableHistory) {
+    if (!tableHistory)
+    {
         tableHistory = new QTableWidget();
         tableHistory->setColumnCount(3);
-        QStringList headers{"Выражение","Результат","Действия"};
+        QStringList headers{"Выражение", "Результат", "Действия"};
         tableHistory->setHorizontalHeaderLabels(headers);
-        tableHistory->horizontalHeader()->setSectionResizeMode(0,QHeaderView::Stretch);
-        tableHistory->horizontalHeader()->setSectionResizeMode(1,QHeaderView::ResizeToContents);
-        tableHistory->horizontalHeader()->setSectionResizeMode(2,QHeaderView::ResizeToContents);
+        tableHistory->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
+        tableHistory->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
+        tableHistory->horizontalHeader()->setSectionResizeMode(2, QHeaderView::ResizeToContents);
         tableHistory->setEditTriggers(QAbstractItemView::NoEditTriggers);
         tableHistory->setSelectionBehavior(QAbstractItemView::SelectRows);
 
         clearHistoryButton = new QPushButton("Очистить историю");
         clearHistoryButton->hide();
-        connect(clearHistoryButton,&QPushButton::clicked,this,[=](){
+        connect(clearHistoryButton, &QPushButton::clicked, this, [=]()
+                {
             delete tableHistory;
             tableHistory = nullptr;
             clearHistoryButton->hide();
-            emptyHistoryLabel->show();
-        });
+            emptyHistoryLabel->show(); });
 
-        dockLayout->insertWidget(0,tableHistory);
+        dockLayout->insertWidget(0, tableHistory);
         dockLayout->addWidget(clearHistoryButton);
     }
 
     int row = tableHistory->rowCount();
     tableHistory->insertRow(row);
 
-    tableHistory->setItem(row,0,new QTableWidgetItem(expression));
-    tableHistory->setItem(row,1,new QTableWidgetItem(result));
+    tableHistory->setItem(row, 0, new QTableWidgetItem(expression));
+    tableHistory->setItem(row, 1, new QTableWidgetItem(result));
 
     QWidget *buttonsWidget = new QWidget();
     QHBoxLayout *layout = new QHBoxLayout(buttonsWidget);
-    layout->setContentsMargins(0,0,0,0);
+    layout->setContentsMargins(0, 0, 0, 0);
 
     QPushButton *btnCopy = new QPushButton("⧉");
-    btnCopy->setFixedSize(28,24);
+    btnCopy->setFixedSize(28, 24);
     QPushButton *btnInsert = new QPushButton("↩");
-    btnInsert->setFixedSize(28,24);
+    btnInsert->setFixedSize(28, 24);
 
     layout->addWidget(btnCopy);
     layout->addWidget(btnInsert);
     layout->addStretch();
     buttonsWidget->setLayout(layout);
-    tableHistory->setCellWidget(row,2,buttonsWidget);
+    tableHistory->setCellWidget(row, 2, buttonsWidget);
 
-    connect(btnCopy,&QPushButton::clicked,this,[=](){ QApplication::clipboard()->setText(result); });
-    connect(btnInsert,&QPushButton::clicked,this,[=](){ ui->expressionLine->setText(expression); });
+    connect(btnCopy, &QPushButton::clicked, this, [=]()
+            { QApplication::clipboard()->setText(result); });
+    connect(btnInsert, &QPushButton::clicked, this, [=]()
+            { ui->expressionLine->setText(expression); });
 
     emptyHistoryLabel->hide();
     tableHistory->show();
@@ -301,4 +306,18 @@ bool MainWindow::eventFilter(QObject *obj, QEvent *event)
         }
     }
     return QMainWindow::eventFilter(obj, event);
+}
+
+// Слот для копирования результата
+void MainWindow::copyResultToClipboard()
+{
+    QClipboard *clipboard = QGuiApplication::clipboard();
+    clipboard->setText(ui->resultLine->text());
+}
+
+// Слот для вставки примера из буфера
+void MainWindow::insertExampleFromClipboard()
+{
+    QClipboard *clipboard = QGuiApplication::clipboard();
+    ui->expressionLine->setText(clipboard->text());
 }
