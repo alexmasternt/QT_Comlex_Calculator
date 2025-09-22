@@ -27,10 +27,17 @@ MainWindow::MainWindow(QWidget *parent)
     // resultLine только для отображения
     ui->resultLine->setReadOnly(true);
 
-    // ui->pushButton_History->setText(QString::fromUtf8("📜"));
-    // ui->pushButton_Insert->setText(QString::fromUtf8("📥"));
-}
+    connect(ui->expressionLine, &QLineEdit::textChanged, this, [this](const QString &text) {
+    QString norm = normalizeExpression(text);
+    if (norm != text) {
+        int pos = ui->expressionLine->cursorPosition();
+        ui->expressionLine->setText(norm);
+        ui->expressionLine->setCursorPosition(pos);
+    }
+});
 
+
+}
 MainWindow::~MainWindow()
 {
     delete ui;
@@ -173,6 +180,7 @@ void MainWindow::onCalculateClicked()
 {
     QString expression = ui->expressionLine->text();
     qDebug() << "[DEBUG] Input expression:" << expression;
+    ui->resultLine->setStyleSheet("color: white; font-size: 30px;");
 
     try
     {
@@ -182,6 +190,7 @@ void MainWindow::onCalculateClicked()
         // --- 2) Проверка на NaN
         if (std::isnan(result.real) || std::isnan(result.imag))
         {
+            ui->resultLine->setStyleSheet("color: red; font-size: 14px;");
             ui->resultLine->setText("Ошибка в выражении");
             qDebug() << "[DEBUG] Result is NaN";
             lastResult.reset(); // очищаем прошлый результат
@@ -214,7 +223,7 @@ void MainWindow::initHistoryDock()
 {
     dockHistory = new QDockWidget("История", this);
     dockHistory->setFeatures(QDockWidget::NoDockWidgetFeatures);
-    dockHistory->setFixedHeight(220);
+    dockHistory->setFixedHeight(445);
 
     QWidget *dockContent = new QWidget(dockHistory);
     dockLayout = new QVBoxLayout(dockContent);
@@ -321,3 +330,26 @@ void MainWindow::insertExampleFromClipboard()
     QClipboard *clipboard = QGuiApplication::clipboard();
     ui->expressionLine->setText(clipboard->text());
 }
+
+QString MainWindow::normalizeExpression(const QString &expr)
+{
+    if (expr.isEmpty())
+        return expr;
+
+    QString normalized = expr;
+
+    // --- 1) Заменяем несколько подряд идущих операторов на последний
+    QRegularExpression re("([+\\-*/]){2,}");
+    normalized.replace(re, "\\1");
+
+    // --- 2) Убираем комбинации вида "+-" или "-+" → оставляем только "-"
+    normalized.replace("+-", "-");
+    normalized.replace("-+", "-");
+
+    // --- 3) Убираем комбинации вида "++" или "--" → превращаем в "+"
+    normalized.replace("++", "+");
+    normalized.replace("--", "+");
+
+    return normalized;
+}
+
