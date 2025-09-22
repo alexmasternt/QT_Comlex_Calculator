@@ -2,72 +2,22 @@
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
+  <property name="enabled">
+   <bool>true</bool>
+  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>978</width>
-    <height>827</height>
+    <width>360</width>
+    <height>668</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Complex Calculator</string>
   </property>
-  <widget class="QWidget" name="centralwidget">
-   <widget class="QLineEdit" name="expressionLine">
-    <property name="geometry">
-     <rect>
-      <x>20</x>
-      <y>20</y>
-      <width>521</width>
-      <height>40</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>14</pointsize>
-     </font>
-    </property>
-    <property name="alignment">
-     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-    </property>
-    <property name="readOnly">
-     <bool>false</bool>
-    </property>
-   </widget>
-   <widget class="QLineEdit" name="resultLine">
-    <property name="geometry">
-     <rect>
-      <x>20</x>
-      <y>70</y>
-      <width>521</width>
-      <height>40</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>14</pointsize>
-      <bold>true</bold>
-     </font>
-    </property>
-    <property name="alignment">
-     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-    </property>
-    <property name="readOnly">
-     <bool>true</bool>
-    </property>
-   </widget>
-   <widget class="QWidget" name="widget" native="true">
-    <property name="geometry">
-     <rect>
-      <x>20</x>
-      <y>200</y>
-      <width>761</width>
-      <height>561</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">
+  <property name="styleSheet">
+   <string notr="true">/* ---------- Цифровые кнопки (0–9) ---------- */
 QPushButton#pushButton_0,
 QPushButton#pushButton_1,
 QPushButton#pushButton_2,
@@ -78,18 +28,15 @@ QPushButton#pushButton_6,
 QPushButton#pushButton_7,
 QPushButton#pushButton_8,
 QPushButton#pushButton_9 {
-    background-color: #f0f0f0;       /* светлый фон */
-    border: 2px solid #cccccc;       /* тонкая обводка */
-    border-radius: 12px;             /* скруглённые углы */
-    font-size: 18px;                 /* крупный шрифт */
-    font-weight: bold;               /* жирный текст */
-    color: #333333;                  /* тёмно-серый текст */
-    min-width: 60px;                 /* минимальная ширина */
-    min-height: 60px;                /* минимальная высота */
-    padding: 8px;                    /* внутренний отступ */
+    background-color:  rgb(50, 50, 50);
+    border: 2px solid rgb(70, 70, 70);
+    border-radius: 5px;
+    font-size: 30px;
+    font-weight: normal;
+    color: rgb(255, 255, 255);
+    padding: 10px;
 }
 
-/* При наведении */
 QPushButton#pushButton_0:hover,
 QPushButton#pushButton_1:hover,
 QPushButton#pushButton_2:hover,
@@ -100,11 +47,10 @@ QPushButton#pushButton_6:hover,
 QPushButton#pushButton_7:hover,
 QPushButton#pushButton_8:hover,
 QPushButton#pushButton_9:hover {
-    background-color: #e0e0ff;       /* лёгкий синий оттенок */
-    border: 2px solid #8080ff;
+    background-color:  rgb(40, 40, 40);
+    border: 1px solid #999;
 }
 
-/* При нажатии */
 QPushButton#pushButton_0:pressed,
 QPushButton#pushButton_1:pressed,
 QPushButton#pushButton_2:pressed,
@@ -115,25 +61,8 @@ QPushButton#pushButton_6:pressed,
 QPushButton#pushButton_7:pressed,
 QPushButton#pushButton_8:pressed,
 QPushButton#pushButton_9:pressed {
-    background-color: #c0c0ff;
-    border: 2px solid #5050aa;
-    color: #000000;
-}
-
-/* Когда кнопка отключена */
-QPushButton#pushButton_0:disabled,
-QPushButton#pushButton_1:disabled,
-QPushButton#pushButton_2:disabled,
-QPushButton#pushButton_3:disabled,
-QPushButton#pushButton_4:disabled,
-QPushButton#pushButton_5:disabled,
-QPushButton#pushButton_6:disabled,
-QPushButton#pushButton_7:disabled,
-QPushButton#pushButton_8:disabled,
-QPushButton#pushButton_9:disabled {
-    background-color: #f5f5f5;
-    border: 2px solid #dddddd;
-    color: #aaaaaa;
+    background-color:  rgb(30, 30, 30);
+    border: 1px solid #777;
 }
 
 /* ---------- Кнопки операций ---------- */
@@ -142,471 +71,907 @@ QPushButton#pushButton_Minus,
 QPushButton#pushButton_Multiplication,
 QPushButton#pushButton_Division,
 QPushButton#pushButton_Power {
-    background-color: #ffcc80;    /* оранжевый фон */
-    border: 2px solid #ff9800;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    color: #4e342e;               /* тёмный текст */
-    min-width: 60px;
-    min-height: 40px;
+    background-color:  rgb(45, 45, 45);
+    color: rgb(255, 255, 255);
+    border: 2px solid rgb(70, 70, 70);
+    border-radius: 5px;
+    font-size: 27px;
+    font-weight: normal;
+    color: rgb(255, 255, 255);
 }
+
 QPushButton#pushButton_Plus:hover,
 QPushButton#pushButton_Minus:hover,
 QPushButton#pushButton_Multiplication:hover,
 QPushButton#pushButton_Division:hover,
 QPushButton#pushButton_Power:hover {
-    background-color: #ffb74d;
+    background-color: rgb(35, 35, 35);
 }
+
 QPushButton#pushButton_Plus:pressed,
 QPushButton#pushButton_Minus:pressed,
 QPushButton#pushButton_Multiplication:pressed,
 QPushButton#pushButton_Division:pressed,
 QPushButton#pushButton_Power:pressed {
-    background-color: #f57c00;
-    color: #ffffff;
+    background-color: rgb(25, 25, 25);
+}
+
+/* ---------- Кнопка AC ---------- */
+QPushButton#pushButton_AC {
+    background-color: rgb(255, 3, 7);
+    border: 1px solid rgb(70, 70, 70); 
+   border-radius: 8px;
+    font-size: 25px;
+    font-weight: bold;
+    color:rgb(255, 255, 255);
+}
+
+QPushButton#pushButton_AC:hover {
+    background-color: rgb(121, 0, 2);
+}
+
+QPushButton#pushButton_AC:pressed {
+    background-color: rgb(77, 0, 1);
 }
 
 /* ---------- Кнопки функций ---------- */
-QPushButton#pushButton_AC,
 QPushButton#pushButton_Modulus,
 QPushButton#pushButton_Conjugate,
 QPushButton#pushButton_Argument,
-QPushButton#pushButton_i {
-    background-color: #bbdefb;    /* голубой фон */
-    border: 2px solid #64b5f6;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #0d47a1;
-    min-width: 60px;
-    min-height: 40px;
-}
-QPushButton#pushButton_AC:hover,
-QPushButton#pushButton_Modulus:hover,
-QPushButton#pushButton_Conjugate:hover,
-QPushButton#pushButton_Argument:hover,
-QPushButton#pushButton_i:hover {
-    background-color: #90caf9;
-}
-QPushButton#pushButton_AC:pressed,
-QPushButton#pushButton_Modulus:pressed,
-QPushButton#pushButton_Conjugate:pressed,
-QPushButton#pushButton_Argument:pressed,
-QPushButton#pushButton_i:pressed {
-    background-color: #42a5f5;
-    color: #ffffff;
-}
-
-/* ---------- Скобки и спецкнопки ---------- */
 QPushButton#pushButton_leftBracket,
 QPushButton#pushButton_rightBracket,
 QPushButton#pushButton_PlusMinus,
 QPushButton#pushButton_decimal {
-    background-color: #eeeeee;
-    border: 2px solid #bdbdbd;
-    border-radius: 8px;
-    font-size: 16px;
-    color: #424242;
-    min-width: 50px;
-    min-height: 40px;
+    background-color:  rgb(45, 45, 45);
+    border: 2px solid rgb(70, 70, 70);
+    border-radius: 5px;
+    font-size: 22px;
+    font-weight: normal;
+    color: rgb(255, 255, 255);
 }
+QPushButton#pushButton_i{
+    background-color:  rgb(45, 45, 45);
+    border: 2px solid rgb(70, 70, 70);
+    border-radius: 5px;
+    font-size: 30px;
+    font-weight: normal;
+    color: rgb(255, 255, 255);
+}
+
+QPushButton#pushButton_Modulus:hover,
+QPushButton#pushButton_Conjugate:hover,
+QPushButton#pushButton_Argument:hover,
+QPushButton#pushButton_i:hover,
 QPushButton#pushButton_leftBracket:hover,
 QPushButton#pushButton_rightBracket:hover,
 QPushButton#pushButton_PlusMinus:hover,
 QPushButton#pushButton_decimal:hover {
-    background-color: #e0e0e0;
+    background-color: rgb(35, 35, 35);
 }
+
+QPushButton#pushButton_Modulus:pressed,
+QPushButton#pushButton_Conjugate:pressed,
+QPushButton#pushButton_Argument:pressed,
+QPushButton#pushButton_i:pressed,
 QPushButton#pushButton_leftBracket:pressed,
 QPushButton#pushButton_rightBracket:pressed,
 QPushButton#pushButton_PlusMinus:pressed,
 QPushButton#pushButton_decimal:pressed {
-    background-color: #bdbdbd;
-    color: #000000;
+    background-color: rgb(25, 25, 25);
 }
 
 /* ---------- Кнопка &quot;=&quot; ---------- */
 QPushButton#btn_calculate {
-    background-color: #81c784;    /* зелёный фон */
-    border: 2px solid #4caf50;
-    border-radius: 12px;
+    background-color: #0078d7;   /* фирменный синий Windows */
+    border: none;
+    border-radius: 8px;
     font-size: 18px;
     font-weight: bold;
     color: white;
-    min-width: 80px;
-    min-height: 40px;
 }
+
 QPushButton#btn_calculate:hover {
-    background-color: #66bb6a;
+    background-color: #0063b1;
 }
+
 QPushButton#btn_calculate:pressed {
-    background-color: #388e3c;
-}
-</string>
-    </property>
-    <widget class="QWidget" name="gridLayoutWidget">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>200</y>
-       <width>341</width>
-       <height>351</height>
-      </rect>
-     </property>
-     <layout class="QGridLayout" name="gridLayout_2">
-      <item row="0" column="2">
-       <widget class="QPushButton" name="pushButton_9">
-        <property name="text">
-         <string>9</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="0">
-       <widget class="QPushButton" name="pushButton_7">
-        <property name="styleSheet">
-         <string notr="true">QPushButton#pushButton_0,
-QPushButton#pushButton_1,
-QPushButton#pushButton_2,
-QPushButton#pushButton_3,
-QPushButton#pushButton_4,
-QPushButton#pushButton_5,
-QPushButton#pushButton_6,
-QPushButton#pushButton_7,
-QPushButton#pushButton_8,
-QPushButton#pushButton_9 {
-    background-color: #f0f0f0;       /* светлый фон */
-    border: 2px solid #cccccc;       /* тонкая обводка */
-    border-radius: 12px;             /* скруглённые углы */
-    font-size: 18px;                 /* крупный шрифт */
-    font-weight: bold;               /* жирный текст */
-    color: #333333;                  /* тёмно-серый текст */
-    min-width: 60px;                 /* минимальная ширина */
-    min-height: 60px;                /* минимальная высота */
-    padding: 8px;                    /* внутренний отступ */
+    background-color: #004e8c;
 }
 
-/* При наведении */
-QPushButton#pushButton_0:hover,
-QPushButton#pushButton_1:hover,
-QPushButton#pushButton_2:hover,
-QPushButton#pushButton_3:hover,
-QPushButton#pushButton_4:hover,
-QPushButton#pushButton_5:hover,
-QPushButton#pushButton_6:hover,
-QPushButton#pushButton_7:hover,
-QPushButton#pushButton_8:hover,
-QPushButton#pushButton_9:hover {
-    background-color: #e0e0ff;       /* лёгкий синий оттенок */
-    border: 2px solid #8080ff;
+/* ---------- Поля ввода ---------- */
+QLineEdit#expressionLine {
+    background-color: rgb(50, 50, 50);
+    color: rgb(255, 255, 255);
+    font-family: &quot;Segoe UI&quot;;
+    font-size: 30px;
+    border: 1px solid rgb(80, 80, 80);
+    border-radius: 6px;
+    padding: 6px;
 }
 
-/* При нажатии */
-QPushButton#pushButton_0:pressed,
-QPushButton#pushButton_1:pressed,
-QPushButton#pushButton_2:pressed,
-QPushButton#pushButton_3:pressed,
-QPushButton#pushButton_4:pressed,
-QPushButton#pushButton_5:pressed,
-QPushButton#pushButton_6:pressed,
-QPushButton#pushButton_7:pressed,
-QPushButton#pushButton_8:pressed,
-QPushButton#pushButton_9:pressed {
-    background-color: #c0c0ff;
-    border: 2px solid #5050aa;
-    color: #000000;
+QLineEdit#resultLine {
+    background-color: rgb(50, 50, 50);
+    color: rgb(255, 255, 255);
+    font-family: &quot;Segoe UI&quot;;
+    font-size: 30px;
+    border: 1px solid rgb(80, 80, 80);
+    border-radius: 6px;
+    padding: 6px;
 }
 
-/* Когда кнопка отключена */
-QPushButton#pushButton_0:disabled,
-QPushButton#pushButton_1:disabled,
-QPushButton#pushButton_2:disabled,
-QPushButton#pushButton_3:disabled,
-QPushButton#pushButton_4:disabled,
-QPushButton#pushButton_5:disabled,
-QPushButton#pushButton_6:disabled,
-QPushButton#pushButton_7:disabled,
-QPushButton#pushButton_8:disabled,
-QPushButton#pushButton_9:disabled {
-    background-color: #f5f5f5;
-    border: 2px solid #dddddd;
-    color: #aaaaaa;
+/* ---------- ComboBox формы ---------- */
+QComboBox#comboBox_form {
+    background-color: rgb(50, 50, 50);
+    color: rgb(255, 255, 255);
+    font-family: &quot;Segoe UI&quot;;
+    font-size: 15px;
+    border: 1px solid ;
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+QComboBox#comboBox_form:hover {
+    background-color: #f3f3f3;
+    border: 1px solid #999;
+}
+
+QComboBox#comboBox_form::drop-down {
+    border: none;
+    background: transparent;
+}
+
+QComboBox#comboBox_form::down-arrow {
+    image: url(:/icons/arrow_down.png);
+    width: 12px;
+    height: 12px;
+}
+
+/* ---------- Кнопки Copy и Insert ---------- */
+QPushButton#pushButton_Copy,
+QPushButton#pushButton_Insert {
+    background-color: rgb(70, 70, 70);
+    border: 1px solid rgb(90, 90, 90);
+    border-radius: 8px;
+    font-size: 18px;
+    color: rgb(255, 255, 255);
+    padding: 1px;
+}
+
+QPushButton#pushButton_Copy:hover,
+QPushButton#pushButton_Insert:hover {
+    background-color: rgb(50, 50, 50);
+}
+
+QPushButton#pushButton_Copy:pressed,
+QPushButton#pushButton_Insert:pressed {
+    background-color: rgb(30, 30, 30);
 }
 </string>
-        </property>
-        <property name="text">
-         <string>7</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="0">
-       <widget class="QPushButton" name="pushButton_1">
-        <property name="text">
-         <string>1</string>
-        </property>
-       </widget>
-      </item>
-      <item row="3" column="1">
-       <widget class="QPushButton" name="pushButton_0">
-        <property name="styleSheet">
-         <string notr="true">
-    background-color: #f0f0f0;       /* светлый фон */
-    border: 2px solid #cccccc;       /* тонкая обводка */
-    border-radius: 12px;             /* скруглённые углы */
-    font-size: 18px;                 /* крупный шрифт */
-    font-weight: bold;               /* жирный текст */
-    color: #333333;                  /* тёмно-серый текст */
-    min-width: 60px;                 /* минимальная ширина */
-    min-height: 60px;                /* минимальная высота */
-    padding: 8px;                    /* внутренний отступ */
-</string>
-        </property>
-        <property name="text">
-         <string>0</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="2">
-       <widget class="QPushButton" name="pushButton_6">
-        <property name="text">
-         <string>6</string>
-        </property>
-       </widget>
-      </item>
-      <item row="3" column="2">
-       <widget class="QPushButton" name="pushButton_decimal">
-        <property name="text">
-         <string>.</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="0">
-       <widget class="QPushButton" name="pushButton_4">
-        <property name="text">
-         <string>4</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="2">
-       <widget class="QPushButton" name="pushButton_3">
-        <property name="styleSheet">
-         <string notr="true">
-    background-color: #f0f0f0;       /* светлый фон */
-    border: 2px solid #cccccc;       /* тонкая обводка */
-    border-radius: 12px;             /* скруглённые углы */
-    font-size: 18px;                 /* крупный шрифт */
-    font-weight: bold;               /* жирный текст */
-    color: #333333;                  /* тёмно-серый текст */
-    min-width: 60px;                 /* минимальная ширина */
-    min-height: 60px;                /* минимальная высота */
-    padding: 8px;                    /* внутренний отступ */
-</string>
-        </property>
-        <property name="text">
-         <string>3</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QPushButton" name="pushButton_8">
-        <property name="text">
-         <string>8</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QPushButton" name="pushButton_5">
-        <property name="styleSheet">
-         <string notr="true">
-    background-color: #f0f0f0;       /* светлый фон */
-    border: 2px solid #cccccc;       /* тонкая обводка */
-    border-radius: 12px;             /* скруглённые углы */
-    font-size: 18px;                 /* крупный шрифт */
-    font-weight: bold;               /* жирный текст */
-    color: #333333;                  /* тёмно-серый текст */
-    min-width: 60px;                 /* минимальная ширина */
-    min-height: 60px;                /* минимальная высота */
-    padding: 8px;                    /* внутренний отступ */
-</string>
-        </property>
-        <property name="text">
-         <string>5</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="1">
-       <widget class="QPushButton" name="pushButton_2">
-        <property name="text">
-         <string>2</string>
-        </property>
-       </widget>
-      </item>
-      <item row="3" column="0">
-       <widget class="QPushButton" name="pushButton_PlusMinus">
-        <property name="text">
-         <string>±</string>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-    <widget class="QWidget" name="verticalLayoutWidget">
-     <property name="geometry">
-      <rect>
-       <x>380</x>
-       <y>100</y>
-       <width>131</width>
-       <height>451</height>
-      </rect>
-     </property>
-     <layout class="QVBoxLayout" name="verticalLayout">
-      <item>
-       <widget class="QPushButton" name="pushButton_AC">
-        <property name="text">
-         <string>AC</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="pushButton_Plus">
-        <property name="text">
-         <string>+</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="pushButton_Minus">
-        <property name="text">
-         <string>-</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="pushButton_Multiplication">
-        <property name="text">
-         <string>*</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="pushButton_Division">
-        <property name="text">
-         <string>/</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="btn_calculate">
-        <property name="text">
-         <string>=</string>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-    <widget class="QWidget" name="gridLayoutWidget_2">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>40</y>
-       <width>331</width>
-       <height>80</height>
-      </rect>
-     </property>
-     <layout class="QGridLayout" name="gridLayout">
-      <item row="0" column="0">
-       <widget class="QPushButton" name="pushButton_Modulus">
-        <property name="text">
-         <string>|z|</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QPushButton" name="pushButton_Conjugate">
-        <property name="text">
-         <string>conj</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="3">
-       <widget class="QPushButton" name="pushButton_Power">
-        <property name="text">
-         <string>^</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="2">
-       <widget class="QPushButton" name="pushButton_Argument">
-        <property name="text">
-         <string>Arg</string>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-    <widget class="QPushButton" name="pushButton_i">
-     <property name="geometry">
-      <rect>
-       <x>210</x>
-       <y>130</y>
-       <width>64</width>
-       <height>44</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>i</string>
-     </property>
-    </widget>
-    <widget class="QWidget" name="layoutWidget">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>140</y>
-       <width>117</width>
-       <height>46</height>
-      </rect>
-     </property>
-     <layout class="QHBoxLayout" name="horizontalLayout">
-      <item>
-       <widget class="QPushButton" name="pushButton_leftBracket">
-        <property name="text">
-         <string>(</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="pushButton_rightBracket">
-        <property name="text">
-         <string>)</string>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </widget>
-   </widget>
-   <widget class="QComboBox" name="comboBox_form">
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true"/>
+   </property>
+   <widget class="QWidget" name="gridLayoutWidget">
     <property name="geometry">
      <rect>
-      <x>400</x>
-      <y>120</y>
-      <width>141</width>
-      <height>24</height>
+      <x>9</x>
+      <y>187</y>
+      <width>341</width>
+      <height>431</height>
      </rect>
     </property>
-    <item>
-     <property name="text">
-      <string>Алгебраическая</string>
+    <layout class="QGridLayout" name="gridLayout_2">
+     <property name="sizeConstraint">
+      <enum>QLayout::SizeConstraint::SetDefaultConstraint</enum>
      </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>Тригонометрическая</string>
+     <property name="leftMargin">
+      <number>0</number>
      </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>Показательная</string>
+     <property name="bottomMargin">
+      <number>0</number>
      </property>
-    </item>
+     <property name="spacing">
+      <number>0</number>
+     </property>
+     <item row="5" column="1">
+      <widget class="QPushButton" name="pushButton_0">
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>0</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="3" rowspan="2">
+      <widget class="QPushButton" name="pushButton_AC">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>90</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>-1</pointsize>
+         <bold>true</bold>
+         <underline>false</underline>
+         <strikeout>false</strikeout>
+         <kerning>true</kerning>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>AC</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="2">
+      <widget class="QPushButton" name="pushButton_6">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>6</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="0">
+      <widget class="QPushButton" name="pushButton_Modulus">
+       <property name="enabled">
+        <bool>true</bool>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>|z|</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QPushButton" name="pushButton_leftBracket">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>(</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QPushButton" name="pushButton_4">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>4</string>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="3">
+      <widget class="QPushButton" name="btn_calculate">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>=</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="1">
+      <widget class="QPushButton" name="pushButton_2">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>2</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="3">
+      <widget class="QPushButton" name="pushButton_i">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>-1</pointsize>
+         <bold>false</bold>
+        </font>
+       </property>
+       <property name="text">
+        <string>i</string>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="0">
+      <widget class="QPushButton" name="pushButton_PlusMinus">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>(±)</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QPushButton" name="pushButton_rightBracket">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>)</string>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="2">
+      <widget class="QPushButton" name="pushButton_decimal">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>.</string>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>16</width>
+         <height>16</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="0">
+      <widget class="QPushButton" name="pushButton_1">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>1</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QPushButton" name="pushButton_8">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>8</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="3">
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <property name="spacing">
+        <number>6</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QPushButton" name="pushButton_Multiplication">
+         <property name="minimumSize">
+          <size>
+           <width>80</width>
+           <height>37</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>80</width>
+           <height>37</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>*</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButton_Division">
+         <property name="minimumSize">
+          <size>
+           <width>80</width>
+           <height>37</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>80</width>
+           <height>37</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>/</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item row="2" column="2">
+      <widget class="QPushButton" name="pushButton_9">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>9</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="2">
+      <widget class="QPushButton" name="pushButton_3">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>3</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="3">
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <property name="spacing">
+        <number>6</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QPushButton" name="pushButton_Plus">
+         <property name="minimumSize">
+          <size>
+           <width>80</width>
+           <height>37</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>80</width>
+           <height>37</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>+</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButton_Minus">
+         <property name="minimumSize">
+          <size>
+           <width>80</width>
+           <height>37</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>80</width>
+           <height>37</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>-</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item row="2" column="0">
+      <widget class="QPushButton" name="pushButton_7">
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>7</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QPushButton" name="pushButton_5">
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>5</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="QPushButton" name="pushButton_Power">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>^</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QPushButton" name="pushButton_Conjugate">
+       <property name="enabled">
+        <bool>true</bool>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>conj</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QPushButton" name="pushButton_Argument">
+       <property name="enabled">
+        <bool>true</bool>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Arg</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="gridLayoutWidget_2">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>0</y>
+      <width>341</width>
+      <height>191</height>
+     </rect>
+    </property>
+    <layout class="QGridLayout" name="gridLayout">
+     <item row="3" column="2">
+      <widget class="QComboBox" name="comboBox_form">
+       <property name="minimumSize">
+        <size>
+         <width>150</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>150</width>
+         <height>30</height>
+        </size>
+       </property>
+       <item>
+        <property name="text">
+         <string>Алгебраическая</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Тригонометрическая</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Показательная</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QPushButton" name="pushButton_Insert">
+       <property name="minimumSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>→</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QPushButton" name="pushButton_Copy">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>⧉</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QPushButton" name="pushButton_History">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>150</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>History</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1" colspan="2">
+      <widget class="QLineEdit" name="resultLine">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>50</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>50</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <family>Segoe UI</family>
+         <pointsize>-1</pointsize>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+       </property>
+       <property name="readOnly">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1" colspan="2">
+      <widget class="QLineEdit" name="expressionLine">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>50</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>50</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <family>Segoe UI</family>
+         <pointsize>-1</pointsize>
+        </font>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+       </property>
+       <property name="readOnly">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
@@ -614,8 +979,8 @@ QPushButton#pushButton_9:disabled {
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>978</width>
-     <height>21</height>
+     <width>360</width>
+     <height>25</height>
     </rect>
    </property>
   </widget>
