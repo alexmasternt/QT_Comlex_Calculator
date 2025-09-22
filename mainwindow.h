@@ -42,6 +42,8 @@ private slots:
     void onClearClicked();     ///< AC
     void onCalculateClicked(); ///< =
     void onFunctionClicked();///< conj, arg, abs
+    void onDeleteClicked();
+
 
     void updateResultForm(); ///< Переключение формы результата
 

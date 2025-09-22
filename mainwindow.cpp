@@ -80,6 +80,10 @@ void MainWindow::connectSignals()
     connect(ui->pushButton_AC, &QPushButton::clicked, this, &MainWindow::onClearClicked);
     connect(ui->btn_calculate, &QPushButton::clicked, this, &MainWindow::onCalculateClicked);
 
+    connect(ui->pushButton_Delete, &QPushButton::clicked, this, &MainWindow::onDeleteClicked);
+
+
+
     connect(ui->comboBox_form, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, &MainWindow::updateResultForm);
 
@@ -157,6 +161,21 @@ void MainWindow::onClearClicked()
     ui->expressionLine->clear();
     ui->resultLine->clear();
 }
+
+void MainWindow::onDeleteClicked()
+{
+qDebug() << "Delete clicked";
+
+    int cursorPos = ui->expressionLine->cursorPosition();
+    QString text = ui->expressionLine->text();
+
+    if (cursorPos > 0) {
+        text.remove(cursorPos - 1, 1);              // удалить символ перед курсором
+        ui->expressionLine->setText(text);
+        ui->expressionLine->setCursorPosition(cursorPos - 1); // вернуть курсор на позицию
+    }
+}
+
 
 void MainWindow::updateResultForm()
 {

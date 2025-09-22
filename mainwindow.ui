@@ -9,12 +9,15 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>360</width>
+    <width>634</width>
     <height>668</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Complex Calculator</string>
+  </property>
+  <property name="whatsThis">
+   <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Формат записи вывода&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
   </property>
   <property name="styleSheet">
    <string notr="true">/* ---------- Цифровые кнопки (0–9) ---------- */
@@ -100,9 +103,9 @@ QPushButton#pushButton_Power:pressed {
 QPushButton#pushButton_AC {
     background-color: rgb(255, 3, 7);
     border: 1px solid rgb(70, 70, 70); 
-   border-radius: 8px;
+    border-radius: 8px;
     font-size: 25px;
-    font-weight: bold;
+    font-weight: normal; /* bold;*/
     color:rgb(255, 255, 255);
 }
 
@@ -113,6 +116,26 @@ QPushButton#pushButton_AC:hover {
 QPushButton#pushButton_AC:pressed {
     background-color: rgb(77, 0, 1);
 }
+
+/* ---------- Кнопка Delete ---------- */
+QPushButton#pushButton_Delete {
+    background-color:  rgb(45, 45, 45);
+    color: rgb(255, 255, 255);
+    border: 2px solid rgb(70, 70, 70);
+    border-radius: 5px;
+    font-size: 22px;
+    font-weight: normal;
+    color: rgb(255, 255, 255);
+}
+
+QPushButton#pushButton_Delete:hover {
+    background-color: rgb(35, 35, 35);
+}
+
+QPushButton#pushButton_Delete:pressed {
+    background-color: rgb(25, 25, 25);
+}
+
 
 /* ---------- Кнопки функций ---------- */
 QPushButton#pushButton_Modulus,
@@ -204,14 +227,14 @@ QComboBox#comboBox_form {
     background-color: rgb(50, 50, 50);
     color: rgb(255, 255, 255);
     font-family: &quot;Segoe UI&quot;;
-    font-size: 15px;
-    border: 1px solid ;
+    font-size: 14px;
+    border: 1px solid rgb(90, 90, 90) ;
     border-radius: 6px;
     padding: 4px 8px;
 }
 
 QComboBox#comboBox_form:hover {
-    background-color: #f3f3f3;
+    background-color: rgb(30, 30, 30);
     border: 1px solid #999;
 }
 
@@ -221,7 +244,6 @@ QComboBox#comboBox_form::drop-down {
 }
 
 QComboBox#comboBox_form::down-arrow {
-    image: url(:/icons/arrow_down.png);
     width: 12px;
     height: 12px;
 }
@@ -246,6 +268,29 @@ QPushButton#pushButton_Copy:pressed,
 QPushButton#pushButton_Insert:pressed {
     background-color: rgb(30, 30, 30);
 }
+
+
+/* ---------- Кнопка History---------- */
+QPushButton#pushButton_History {
+    background-color: rgb(45, 45, 45);
+    border: 1px solid rgb(90, 90, 90);
+    border-radius: 6px;
+    font-size: 14px;
+    color: rgb(255, 255, 255);
+    padding: 1px;
+}
+
+QPushButton#pushButton_History:hover {
+    background-color: rgb(35, 35, 35);
+}
+
+QPushButton#pushButton_History:pressed {
+    background-color: rgb(25, 25, 25);
+}
+
+
+
+
 </string>
   </property>
   <widget class="QWidget" name="centralwidget">
@@ -257,8 +302,8 @@ QPushButton#pushButton_Insert:pressed {
      <rect>
       <x>9</x>
       <y>187</y>
-      <width>341</width>
-      <height>431</height>
+      <width>355</width>
+      <height>446</height>
      </rect>
     </property>
     <layout class="QGridLayout" name="gridLayout_2">
@@ -287,37 +332,6 @@ QPushButton#pushButton_Insert:pressed {
        </property>
        <property name="text">
         <string>0</string>
-       </property>
-      </widget>
-     </item>
-     <item row="0" column="3" rowspan="2">
-      <widget class="QPushButton" name="pushButton_AC">
-       <property name="minimumSize">
-        <size>
-         <width>80</width>
-         <height>80</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>80</width>
-         <height>90</height>
-        </size>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>-1</pointsize>
-         <bold>true</bold>
-         <underline>false</underline>
-         <strikeout>false</strikeout>
-         <kerning>true</kerning>
-        </font>
-       </property>
-       <property name="styleSheet">
-        <string notr="true"/>
-       </property>
-       <property name="text">
-        <string>AC</string>
        </property>
       </widget>
      </item>
@@ -357,6 +371,9 @@ QPushButton#pushButton_Insert:pressed {
          <height>40</height>
         </size>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="text">
         <string>|z|</string>
        </property>
@@ -375,6 +392,9 @@ QPushButton#pushButton_Insert:pressed {
          <width>80</width>
          <height>40</height>
         </size>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="text">
         <string>(</string>
@@ -416,6 +436,9 @@ QPushButton#pushButton_Insert:pressed {
          <width>80</width>
          <height>80</height>
         </size>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="styleSheet">
         <string notr="true"/>
@@ -464,6 +487,9 @@ QPushButton#pushButton_Insert:pressed {
          <bold>false</bold>
         </font>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="text">
         <string>i</string>
        </property>
@@ -501,6 +527,9 @@ QPushButton#pushButton_Insert:pressed {
          <width>80</width>
          <height>40</height>
         </size>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="text">
         <string>)</string>
@@ -595,6 +624,9 @@ QPushButton#pushButton_Insert:pressed {
            <height>37</height>
           </size>
          </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
          <property name="text">
           <string>*</string>
          </property>
@@ -613,6 +645,9 @@ QPushButton#pushButton_Insert:pressed {
            <width>80</width>
            <height>37</height>
           </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
          </property>
          <property name="text">
           <string>/</string>
@@ -643,28 +678,6 @@ QPushButton#pushButton_Insert:pressed {
        </property>
       </widget>
      </item>
-     <item row="4" column="2">
-      <widget class="QPushButton" name="pushButton_3">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>0</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>80</width>
-         <height>80</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true"/>
-       </property>
-       <property name="text">
-        <string>3</string>
-       </property>
-      </widget>
-     </item>
      <item row="3" column="3">
       <layout class="QVBoxLayout" name="verticalLayout_2">
        <property name="spacing">
@@ -687,6 +700,9 @@ QPushButton#pushButton_Insert:pressed {
            <height>37</height>
           </size>
          </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
          <property name="text">
           <string>+</string>
          </property>
@@ -705,6 +721,9 @@ QPushButton#pushButton_Insert:pressed {
            <width>80</width>
            <height>37</height>
           </size>
+         </property>
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
          </property>
          <property name="text">
           <string>-</string>
@@ -759,6 +778,9 @@ QPushButton#pushButton_Insert:pressed {
          <height>40</height>
         </size>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="text">
         <string>^</string>
        </property>
@@ -780,6 +802,9 @@ QPushButton#pushButton_Insert:pressed {
          <width>80</width>
          <height>40</height>
         </size>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="text">
         <string>conj</string>
@@ -803,8 +828,86 @@ QPushButton#pushButton_Insert:pressed {
          <height>40</height>
         </size>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Arg</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="2">
+      <widget class="QPushButton" name="pushButton_3">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>80</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>3</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="3">
+      <widget class="QPushButton" name="pushButton_AC">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>-1</pointsize>
+         <bold>false</bold>
+         <underline>false</underline>
+         <strikeout>false</strikeout>
+         <kerning>true</kerning>
+        </font>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>AC</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="3">
+      <widget class="QPushButton" name="pushButton_Delete">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>80</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Del</string>
        </property>
       </widget>
      </item>
@@ -833,6 +936,15 @@ QPushButton#pushButton_Insert:pressed {
          <width>150</width>
          <height>30</height>
         </size>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="toolTip">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt;&quot;&gt;Формат записи вывода&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
+       <property name="whatsThis">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
        </property>
        <item>
         <property name="text">
@@ -865,6 +977,12 @@ QPushButton#pushButton_Insert:pressed {
          <height>30</height>
         </size>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="toolTip">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt;&quot;&gt;Вставить пример&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
        <property name="text">
         <string>→</string>
        </property>
@@ -890,6 +1008,12 @@ QPushButton#pushButton_Insert:pressed {
          <height>30</height>
         </size>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="toolTip">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt;&quot;&gt;Копировать результат&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
        <property name="text">
         <string>⧉</string>
        </property>
@@ -908,6 +1032,12 @@ QPushButton#pushButton_Insert:pressed {
          <width>150</width>
          <height>30</height>
         </size>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="toolTip">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt;&quot;&gt;Журнал истории&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
        </property>
        <property name="text">
         <string>History</string>
@@ -979,8 +1109,8 @@ QPushButton#pushButton_Insert:pressed {
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>360</width>
-     <height>25</height>
+     <width>634</width>
+     <height>21</height>
     </rect>
    </property>
   </widget>
