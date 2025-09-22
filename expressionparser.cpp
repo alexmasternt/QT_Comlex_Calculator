@@ -205,8 +205,9 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
         else if (isOperator(token))
         {
             while (!ops.isEmpty() &&
-                   (isOperator(ops.top()) || isFunction(ops.top())) &&
-                   precedence(ops.top()) >= precedence(token))
+       (isOperator(ops.top()) || isFunction(ops.top())) &&
+       ((precedence(ops.top()) > precedence(token)) ||
+        (precedence(ops.top()) == precedence(token) && token != "^")))
             {
                 output.append(ops.pop());
             }
@@ -243,6 +244,52 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
     }
 
     return output;
+}
+// ---------------------- Вспомогательная: возведение в степень для комплексных чисел ----------------------
+// Реализовано через полярную форму: если a = r * e^{iθ}, b = u + iv, то
+// a^b = exp(b * ln(a)) = exp(u ln r - v θ) * e^{i(v ln r + u θ})
+static ComplexNumber powComplex(const ComplexNumber &a, const ComplexNumber &b)
+{
+    // special cases
+    double r = a.modulus();
+    const double EPS = 1e-15;
+
+    // если a == 0
+    if (r <= EPS)
+    {
+        // 0^b — корректно только для положительных вещественных b
+        // если b чисто вещественное и >0 => 0
+        // если b == 0 => 1 (0^0 трактуем как 1 здесь)
+        // иначе — неопределено -> вернуть NaN
+        double bre = 0.0, bim = 0.0;
+        // предполагаем, что ComplexNumber имеет accessors real() и imag()
+        bre = b.real;
+        bim = b.imag;
+        if (std::abs(bim) < EPS)
+        {
+            if (bre > 0.0)
+                return ComplexNumber(0.0, 0.0);
+            if (bre == 0.0)
+                return ComplexNumber(1.0, 0.0); // 0^0 -> 1 (определение по соглашению)
+        }
+        // иначе неопределено
+        return ComplexNumber(std::numeric_limits<double>::quiet_NaN(),
+                             std::numeric_limits<double>::quiet_NaN());
+    }
+
+    double theta = a.argument(); // угол a
+    double ln_r = std::log(r);
+
+    double u = b.real;
+    double v = b.imag;
+
+    double magnitude = std::exp(u * ln_r - v * theta);
+    double angle = v * ln_r + u * theta;
+
+    double re = magnitude * std::cos(angle);
+    double im = magnitude * std::sin(angle);
+
+    return ComplexNumber(re, im);
 }
 
 // ---------------------- Вычисление ОПЗ ----------------------
@@ -303,9 +350,20 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
                 result = a.multiply(b);
             else if (token == "/")
                 result = a.divide(b);
+            else if (token == "^")
+            {
+                // a ^ b
+                result = powComplex(a, b);
+            }
+            else
+            {
+                qDebug() << "[evalRPN] unknown operator:" << token;
+                return ComplexNumber(NAN, NAN);
+            }
 
             stack.push(result);
         }
+
         // функции
         else if (isFunction(token))
         {
@@ -336,18 +394,20 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
 // ---------------------- Вспомогательные ----------------------
 int ExpressionParser::precedence(const QString &op)
 {
-    if (op == "+" || op == "-")
+     if (op == "+" || op == "-")
         return 1;
     if (op == "*" || op == "/")
         return 2;
+    if (op == "^")
+        return 3;
     if (isFunction(op))
-        return 3; // функции приоритетнее
+        return 4; // функции приоритетнее всех
     return 0;
 }
 
 bool ExpressionParser::isOperator(const QString &token)
 {
-    return token == "+" || token == "-" || token == "*" || token == "/";
+    return token == "+" || token == "-" || token == "*" || token == "/" || token == "^";
 }
 
 bool ExpressionParser::isNumber(const QString &token)

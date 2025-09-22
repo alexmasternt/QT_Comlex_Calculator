@@ -179,7 +179,7 @@ qDebug() << "Delete clicked";
 
 void MainWindow::updateResultForm()
 {
-    if (!lastResult.has_value()) // проверка, что результат уже есть
+    if (!lastResult.has_value())
         return;
 
     QString output;
@@ -193,6 +193,23 @@ void MainWindow::updateResultForm()
         output = lastResult->toExponential();
 
     ui->resultLine->setText(output);
+
+    // === Автоматическое подгонка шрифта ===
+    QFont font = ui->resultLine->font();
+    int fontSize = font.pointSize();
+    QFontMetrics fm(font);
+
+    int textWidth = fm.horizontalAdvance(output);
+    int availableWidth = ui->resultLine->width() - 6; // небольшой отступ
+
+    while (textWidth > availableWidth && fontSize > 6) {
+        fontSize--;
+        font.setPointSize(fontSize);
+        fm = QFontMetrics(font);
+        textWidth = fm.horizontalAdvance(output);
+    }
+
+    ui->resultLine->setFont(font);
 }
 
 void MainWindow::onCalculateClicked()
