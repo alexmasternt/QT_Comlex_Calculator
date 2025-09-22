@@ -70,6 +70,8 @@ private:
     void copyResultToClipboard();
     void insertExampleFromClipboard();
 
+    QString normalizeExpression(const QString &expr);
+
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
