@@ -13,7 +13,14 @@ qt_add_executable(ComplexCalculator
     mainwindow.ui
     complexnumber.h complexnumber.cpp
     expressionparser.h expressionparser.cpp
+
 )
+
+# Копируем QSS файлы в директорию сборки
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/dark-theme.qss
+               ${CMAKE_CURRENT_BINARY_DIR}/dark-theme.qss COPYONLY)
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/light-theme.qss
+               ${CMAKE_CURRENT_BINARY_DIR}/light-theme.qss COPYONLY)
 
 target_link_libraries(ComplexCalculator
     PRIVATE

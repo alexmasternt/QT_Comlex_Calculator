@@ -12,10 +12,12 @@
 #include <QMessageBox>
 #include <QDebug>
 #include <cmath> // для std::isnan
+#include <QFile>
 
 #include <QClipboard>
 #include <QHBoxLayout>
 #include <QHeaderView>
+#include <QLineEdit>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow)
@@ -26,6 +28,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     // resultLine только для отображения
     ui->resultLine->setReadOnly(true);
+    loadTheme("dark"); // Загружаем темную тему по умолчанию
+    ui->pushButton_Theme->setText("🌙");
+
 
     connect(ui->expressionLine, &QLineEdit::textChanged, this, [this](const QString &text) {
     QString norm = normalizeExpression(text);
@@ -216,7 +221,6 @@ void MainWindow::onCalculateClicked()
 {
     QString expression = ui->expressionLine->text();
     qDebug() << "[DEBUG] Input expression:" << expression;
-    ui->resultLine->setStyleSheet("color: white; font-size: 30px;");
 
     try
     {
@@ -257,19 +261,28 @@ void MainWindow::onCalculateClicked()
 // ---------------- ИНИЦИАЛИЗАЦИЯ ВИДВИЖНОГО ВИДЖЕТА С ТАБЛИЦЕЙ ----------------
 void MainWindow::initHistoryDock()
 {
-    dockHistory = new QDockWidget("История", this);
+   dockHistory = new QDockWidget("История", this);
     dockHistory->setFeatures(QDockWidget::NoDockWidgetFeatures);
-    dockHistory->setFixedHeight(445);
+    dockHistory->setFixedHeight(455);
 
     QWidget *dockContent = new QWidget(dockHistory);
     dockLayout = new QVBoxLayout(dockContent);
 
+    // Надпись для пустой истории
     emptyHistoryLabel = new QLabel("Журнал истории пуст");
     emptyHistoryLabel->setAlignment(Qt::AlignCenter);
     dockLayout->addWidget(emptyHistoryLabel);
 
     dockContent->setLayout(dockLayout);
     dockHistory->setWidget(dockContent);
+
+    // Добавляем нейтральный светло-серый фон
+    dockContent->setStyleSheet(
+        "background-color: rgb(220, 220, 220);"   // светло-серый фон
+        "color: rgb(30, 30, 30);"                 // тёмный текст для читаемости
+        "font-family: 'Segoe UI';"
+        "font-size: 14px;"
+    );
 
     addDockWidget(Qt::BottomDockWidgetArea, dockHistory);
     dockHistory->hide();
@@ -387,5 +400,48 @@ QString MainWindow::normalizeExpression(const QString &expr)
     normalized.replace("--", "+");
 
     return normalized;
+}
+
+
+void MainWindow::on_pushButton_Theme_clicked()
+{
+    if (isDarkTheme) {
+        loadTheme("light");
+    }
+    else {
+        loadTheme("dark");
+    }
+
+    isDarkTheme = !isDarkTheme;
+
+    // меняем текст на кнопке
+    ui->pushButton_Theme->setText(isDarkTheme ? "☀️" : "🌙");
+}
+
+
+void MainWindow::loadTheme(const QString &themeName)
+{
+    // Файлы лежат рядом с исполняемым файлом в build директории
+    QString fileName = themeName + "-theme.qss";
+    QString path = fileName; // Или полный путь, если нужно
+
+    qDebug() << "Загружаем тему:" << path;
+
+    QFile file(path);
+    if (file.open(QFile::ReadOnly | QFile::Text)) {
+        QTextStream stream(&file);
+        QString styleSheet = stream.readAll();
+        qApp->setStyleSheet(styleSheet);
+        file.close();
+        qDebug() << "Тема успешно загружена:" << themeName;
+    } else {
+        qDebug() << "Ошибка загрузки темы:" << path << "Ошибка:" << file.errorString();
+
+        // Fallback: используем встроенные стили
+        //QString fallbackStyle = getFallbackStyle(themeName);
+        //qApp->setStyleSheet(fallbackStyle);
+
+
+    }
 }
 

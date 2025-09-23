@@ -10,7 +10,7 @@
     <x>0</x>
     <y>0</y>
     <width>349</width>
-    <height>645</height>
+    <height>649</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -22,13 +22,13 @@
   <property name="minimumSize">
    <size>
     <width>349</width>
-    <height>645</height>
+    <height>649</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
     <width>349</width>
-    <height>645</height>
+    <height>649</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -38,7 +38,11 @@
    <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Формат записи вывода&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">/* ---------- Цифровые кнопки (0–9) ---------- */
+   <string notr="true">/* ===============================
+   Sizes &amp; Radii
+   =============================== */
+
+/* Цифровые кнопки */
 QPushButton#pushButton_0,
 QPushButton#pushButton_1,
 QPushButton#pushButton_2,
@@ -49,113 +53,42 @@ QPushButton#pushButton_6,
 QPushButton#pushButton_7,
 QPushButton#pushButton_8,
 QPushButton#pushButton_9 {
-    background-color:  rgb(50, 50, 50);
-    border: 2px solid rgb(70, 70, 70);
     border-radius: 5px;
     font-size: 30px;
     font-weight: normal;
-    color: rgb(255, 255, 255);
     padding: 10px;
 }
 
-QPushButton#pushButton_0:hover,
-QPushButton#pushButton_1:hover,
-QPushButton#pushButton_2:hover,
-QPushButton#pushButton_3:hover,
-QPushButton#pushButton_4:hover,
-QPushButton#pushButton_5:hover,
-QPushButton#pushButton_6:hover,
-QPushButton#pushButton_7:hover,
-QPushButton#pushButton_8:hover,
-QPushButton#pushButton_9:hover {
-    background-color:  rgb(40, 40, 40);
-    border: 1px solid #999;
-}
 
-QPushButton#pushButton_0:pressed,
-QPushButton#pushButton_1:pressed,
-QPushButton#pushButton_2:pressed,
-QPushButton#pushButton_3:pressed,
-QPushButton#pushButton_4:pressed,
-QPushButton#pushButton_5:pressed,
-QPushButton#pushButton_6:pressed,
-QPushButton#pushButton_7:pressed,
-QPushButton#pushButton_8:pressed,
-QPushButton#pushButton_9:pressed {
-    background-color:  rgb(30, 30, 30);
-    border: 1px solid #777;
-}
-
-/* ---------- Кнопки операций ---------- */
+/* Основные операции */
 QPushButton#pushButton_Plus,
 QPushButton#pushButton_Minus,
 QPushButton#pushButton_Multiplication,
 QPushButton#pushButton_Division,
 QPushButton#pushButton_Power {
-    background-color:  rgb(45, 45, 45);
-    color: rgb(255, 255, 255);
-    border: 2px solid rgb(70, 70, 70);
     border-radius: 5px;
     font-size: 27px;
     font-weight: normal;
-    color: rgb(255, 255, 255);
 }
 
-QPushButton#pushButton_Plus:hover,
-QPushButton#pushButton_Minus:hover,
-QPushButton#pushButton_Multiplication:hover,
-QPushButton#pushButton_Division:hover,
-QPushButton#pushButton_Power:hover {
-    background-color: rgb(35, 35, 35);
-}
 
-QPushButton#pushButton_Plus:pressed,
-QPushButton#pushButton_Minus:pressed,
-QPushButton#pushButton_Multiplication:pressed,
-QPushButton#pushButton_Division:pressed,
-QPushButton#pushButton_Power:pressed {
-    background-color: rgb(25, 25, 25);
-}
-
-/* ---------- Кнопка AC ---------- */
+/* AC */
 QPushButton#pushButton_AC {
-    background-color: rgb(255, 3, 7);
-    border: 1px solid rgb(70, 70, 70); 
-   border-radius: 8px;
+    border-radius: 8px;
     font-size: 25px;
     font-weight: bold;
-    color:rgb(255, 255, 255);
 }
 
-QPushButton#pushButton_AC:hover {
-    background-color: rgb(121, 0, 2);
-}
 
-QPushButton#pushButton_AC:pressed {
-    background-color: rgb(77, 0, 1);
-}
-
-/* ---------- Кнопка Delete ---------- */
+/* Delete */
 QPushButton#pushButton_Delete {
-    background-color:  rgb(45, 45, 45);
-    color: rgb(255, 255, 255);
-    border: 2px solid rgb(70, 70, 70);
     border-radius: 5px;
     font-size: 22px;
     font-weight: normal;
-    color: rgb(255, 255, 255);
-}
-
-QPushButton#pushButton_Delete:hover {
-    background-color: rgb(35, 35, 35);
-}
-
-QPushButton#pushButton_Delete:pressed {
-    background-color: rgb(25, 25, 25);
 }
 
 
-/* ---------- Кнопки функций ---------- */
+/* Функции */
 QPushButton#pushButton_Modulus,
 QPushButton#pushButton_Conjugate,
 QPushButton#pushButton_Argument,
@@ -163,102 +96,48 @@ QPushButton#pushButton_leftBracket,
 QPushButton#pushButton_rightBracket,
 QPushButton#pushButton_PlusMinus,
 QPushButton#pushButton_decimal {
-    background-color:  rgb(45, 45, 45);
-    border: 2px solid rgb(70, 70, 70);
     border-radius: 5px;
     font-size: 22px;
     font-weight: normal;
-    color: rgb(255, 255, 255);
 }
-QPushButton#pushButton_i{
-    background-color:  rgb(45, 45, 45);
-    border: 2px solid rgb(70, 70, 70);
+
+QPushButton#pushButton_i {
     border-radius: 5px;
     font-size: 30px;
     font-weight: normal;
-    color: rgb(255, 255, 255);
 }
 
-QPushButton#pushButton_Modulus:hover,
-QPushButton#pushButton_Conjugate:hover,
-QPushButton#pushButton_Argument:hover,
-QPushButton#pushButton_i:hover,
-QPushButton#pushButton_leftBracket:hover,
-QPushButton#pushButton_rightBracket:hover,
-QPushButton#pushButton_PlusMinus:hover,
-QPushButton#pushButton_decimal:hover {
-    background-color: rgb(35, 35, 35);
-}
 
-QPushButton#pushButton_Modulus:pressed,
-QPushButton#pushButton_Conjugate:pressed,
-QPushButton#pushButton_Argument:pressed,
-QPushButton#pushButton_i:pressed,
-QPushButton#pushButton_leftBracket:pressed,
-QPushButton#pushButton_rightBracket:pressed,
-QPushButton#pushButton_PlusMinus:pressed,
-QPushButton#pushButton_decimal:pressed {
-    background-color: rgb(25, 25, 25);
-}
-
-/* ---------- Кнопка &quot;=&quot; ---------- */
+/* &quot;=&quot; */
 QPushButton#btn_calculate {
-    background-color: #0078d7;   /* фирменный синий Windows */
-    border: none;
     border-radius: 8px;
     font-size: 18px;
     font-weight: bold;
-    color: white;
 }
 
-QPushButton#btn_calculate:hover {
-    background-color: #0063b1;
-}
 
-QPushButton#btn_calculate:pressed {
-    background-color: #004e8c;
-}
-
-/* ---------- Поля ввода ---------- */
+/* Поля ввода */
 QLineEdit#expressionLine {
-    background-color: rgb(50, 50, 50);
-    color: rgb(255, 255, 255);
     font-family: &quot;Segoe UI&quot;;
     font-size: 30px;
-    border: 1px solid rgb(80, 80, 80);
     border-radius: 6px;
-    padding: 6px;
+    padding: 2px;
 }
 
 QLineEdit#resultLine {
-    background-color: rgb(50, 50, 50);
-    color: rgb(255, 255, 255);
     font-family: &quot;Segoe UI&quot;;
-/*    font-size: 30px;*/
-    border: 1px solid rgb(80, 80, 80);
+    font-size: 30px;
     border-radius: 6px;
-    padding: 6px;
+    padding: 2px;
 }
 
-/* ---------- ComboBox формы ---------- */
+
+/* ComboBox */
 QComboBox#comboBox_form {
-    background-color: rgb(50, 50, 50);
-    color: rgb(255, 255, 255);
     font-family: &quot;Segoe UI&quot;;
     font-size: 14px;
-    border: 1px solid rgb(90, 90, 90) ;
     border-radius: 6px;
     padding: 4px 8px;
-}
-
-QComboBox#comboBox_form:hover {
-    background-color: rgb(30, 30, 30);
-    border: 1px solid #999;
-}
-
-QComboBox#comboBox_form::drop-down {
-    border: none;
-    background: transparent;
 }
 
 QComboBox#comboBox_form::down-arrow {
@@ -266,50 +145,29 @@ QComboBox#comboBox_form::down-arrow {
     height: 12px;
 }
 
-/* ---------- Кнопки Copy и Insert ---------- */
+
+/* Copy &amp; Insert */
 QPushButton#pushButton_Copy,
 QPushButton#pushButton_Insert {
-    background-color: rgb(70, 70, 70);
-    border: 1px solid rgb(90, 90, 90);
     border-radius: 8px;
     font-size: 18px;
-    color: rgb(255, 255, 255);
     padding: 1px;
 }
 
-QPushButton#pushButton_Copy:hover,
-QPushButton#pushButton_Insert:hover {
-    background-color: rgb(50, 50, 50);
-}
 
-QPushButton#pushButton_Copy:pressed,
-QPushButton#pushButton_Insert:pressed {
-    background-color: rgb(30, 30, 30);
-}
-
-
-/* ---------- Кнопка History---------- */
+/* History */
 QPushButton#pushButton_History {
-    background-color: rgb(45, 45, 45);
-    border: 1px solid rgb(90, 90, 90);
     border-radius: 6px;
     font-size: 14px;
-    color: rgb(255, 255, 255);
     padding: 1px;
 }
 
-QPushButton#pushButton_History:hover {
-    background-color: rgb(35, 35, 35);
-}
-
-QPushButton#pushButton_History:pressed {
-    background-color: rgb(25, 25, 25);
-}
-
-
-
-
-</string>
+/* Theme */
+QPushButton#pushButton_Theme {
+    border-radius: 6px;
+    font-size: 14px;
+    padding: 1px;
+}</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <property name="styleSheet">
@@ -346,9 +204,9 @@ QPushButton#pushButton_History:pressed {
      <property name="geometry">
       <rect>
        <x>0</x>
-       <y>0</y>
+       <y>10</y>
        <width>351</width>
-       <height>451</height>
+       <height>441</height>
       </rect>
      </property>
      <layout class="QGridLayout" name="gridLayout_2">
@@ -418,6 +276,9 @@ QPushButton#pushButton_History:pressed {
         </property>
         <property name="cursor">
          <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;Модуль комплексного числа&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
         <property name="text">
          <string>|z|</string>
@@ -826,6 +687,9 @@ QPushButton#pushButton_History:pressed {
         <property name="cursor">
          <cursorShape>PointingHandCursor</cursorShape>
         </property>
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:9pt;&quot;&gt;Возведение в степень&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>^</string>
         </property>
@@ -851,8 +715,11 @@ QPushButton#pushButton_History:pressed {
         <property name="cursor">
          <cursorShape>PointingHandCursor</cursorShape>
         </property>
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;Комплексное сопряжение&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
-         <string>conj</string>
+         <string>conj(z)</string>
         </property>
        </widget>
       </item>
@@ -876,8 +743,11 @@ QPushButton#pushButton_History:pressed {
         <property name="cursor">
          <cursorShape>PointingHandCursor</cursorShape>
         </property>
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;Аргумент комплексного числа&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
-         <string>Arg</string>
+         <string>arg(z)</string>
         </property>
        </widget>
       </item>
@@ -965,19 +835,19 @@ QPushButton#pushButton_History:pressed {
       <x>-1</x>
       <y>-1</y>
       <width>350</width>
-      <height>160</height>
+      <height>163</height>
      </rect>
     </property>
     <property name="minimumSize">
      <size>
       <width>350</width>
-      <height>160</height>
+      <height>163</height>
      </size>
     </property>
     <property name="maximumSize">
      <size>
       <width>350</width>
-      <height>160</height>
+      <height>163</height>
      </size>
     </property>
     <widget class="QWidget" name="gridLayoutWidget_2">
@@ -986,18 +856,59 @@ QPushButton#pushButton_History:pressed {
        <x>0</x>
        <y>0</y>
        <width>351</width>
-       <height>161</height>
+       <height>171</height>
       </rect>
      </property>
      <layout class="QGridLayout" name="gridLayout">
-      <item row="2" column="0">
-       <widget class="QPushButton" name="pushButton_Copy">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
+      <item row="3" column="0">
+       <widget class="QPushButton" name="pushButton_Theme">
+        <property name="minimumSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
         </property>
+        <property name="maximumSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="text">
+         <string>.</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QPushButton" name="pushButton_History">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>30</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>150</width>
+          <height>30</height>
+         </size>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt;&quot;&gt;Журнал истории&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
+        <property name="text">
+         <string>History</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QPushButton" name="pushButton_Insert">
         <property name="minimumSize">
          <size>
           <width>30</width>
@@ -1014,10 +925,10 @@ QPushButton#pushButton_History:pressed {
          <cursorShape>PointingHandCursor</cursorShape>
         </property>
         <property name="toolTip">
-         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt;&quot;&gt;Копировать результат&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt;&quot;&gt;Вставить пример&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
         <property name="text">
-         <string>⧉</string>
+         <string>→</string>
         </property>
        </widget>
       </item>
@@ -1061,84 +972,6 @@ QPushButton#pushButton_History:pressed {
         </item>
        </widget>
       </item>
-      <item row="2" column="1" colspan="2">
-       <widget class="QLineEdit" name="resultLine">
-        <property name="minimumSize">
-         <size>
-          <width>0</width>
-          <height>50</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>16777215</width>
-          <height>50</height>
-         </size>
-        </property>
-        <property name="font">
-         <font>
-          <family>Segoe UI</family>
-          <bold>true</bold>
-         </font>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-        </property>
-        <property name="readOnly">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="0">
-       <widget class="QPushButton" name="pushButton_Insert">
-        <property name="minimumSize">
-         <size>
-          <width>30</width>
-          <height>30</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>30</width>
-          <height>30</height>
-         </size>
-        </property>
-        <property name="cursor">
-         <cursorShape>PointingHandCursor</cursorShape>
-        </property>
-        <property name="toolTip">
-         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt;&quot;&gt;Вставить пример&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-        </property>
-        <property name="text">
-         <string>→</string>
-        </property>
-       </widget>
-      </item>
-      <item row="3" column="1">
-       <widget class="QPushButton" name="pushButton_History">
-        <property name="minimumSize">
-         <size>
-          <width>0</width>
-          <height>30</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>150</width>
-          <height>30</height>
-         </size>
-        </property>
-        <property name="cursor">
-         <cursorShape>PointingHandCursor</cursorShape>
-        </property>
-        <property name="toolTip">
-         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt;&quot;&gt;Журнал истории&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-        </property>
-        <property name="text">
-         <string>History</string>
-        </property>
-       </widget>
-      </item>
       <item row="1" column="1" colspan="2">
        <widget class="QLineEdit" name="expressionLine">
         <property name="minimumSize">
@@ -1167,6 +1000,66 @@ QPushButton#pushButton_History:pressed {
         </property>
        </widget>
       </item>
+      <item row="2" column="0">
+       <widget class="QPushButton" name="pushButton_Copy">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt;&quot;&gt;Копировать результат&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
+        <property name="text">
+         <string>⧉</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1" colspan="2">
+       <widget class="QLineEdit" name="resultLine">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>50</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>50</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <family>Segoe UI</family>
+          <pointsize>-1</pointsize>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+        </property>
+        <property name="readOnly">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </widget>
@@ -1177,7 +1070,7 @@ QPushButton#pushButton_History:pressed {
      <x>0</x>
      <y>0</y>
      <width>349</width>
-     <height>21</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>

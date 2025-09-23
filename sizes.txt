@@ -1,0 +1,130 @@
+/* ===============================
+   Sizes & Radii
+   =============================== */
+
+/* Цифровые кнопки */
+QPushButton#pushButton_0,
+QPushButton#pushButton_1,
+QPushButton#pushButton_2,
+QPushButton#pushButton_3,
+QPushButton#pushButton_4,
+QPushButton#pushButton_5,
+QPushButton#pushButton_6,
+QPushButton#pushButton_7,
+QPushButton#pushButton_8,
+QPushButton#pushButton_9 {
+    border-radius: 5px;
+    font-size: 30px;
+    font-weight: normal;
+    padding: 10px;
+}
+
+
+/* Основные операции */
+QPushButton#pushButton_Plus,
+QPushButton#pushButton_Minus,
+QPushButton#pushButton_Multiplication,
+QPushButton#pushButton_Division,
+QPushButton#pushButton_Power {
+    border-radius: 5px;
+    font-size: 27px;
+    font-weight: normal;
+}
+
+
+/* AC */
+QPushButton#pushButton_AC {
+    border-radius: 8px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+
+/* Delete */
+QPushButton#pushButton_Delete {
+    border-radius: 5px;
+    font-size: 22px;
+    font-weight: normal;
+}
+
+
+/* Функции */
+QPushButton#pushButton_Modulus,
+QPushButton#pushButton_Conjugate,
+QPushButton#pushButton_Argument,
+QPushButton#pushButton_leftBracket,
+QPushButton#pushButton_rightBracket,
+QPushButton#pushButton_PlusMinus,
+QPushButton#pushButton_decimal {
+    border-radius: 5px;
+    font-size: 22px;
+    font-weight: normal;
+}
+
+QPushButton#pushButton_i {
+    border-radius: 5px;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+
+/* "=" */
+QPushButton#btn_calculate {
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* Поля ввода */
+QLineEdit#expressionLine {
+    font-family: "Segoe UI";
+    font-size: 30px;
+    border-radius: 6px;
+    padding: 2px;
+}
+
+QLineEdit#resultLine {
+    font-family: "Segoe UI";
+    font-size: 30px;
+    border-radius: 6px;
+    padding: 2px;
+}
+
+
+/* ComboBox */
+QComboBox#comboBox_form {
+    font-family: "Segoe UI";
+    font-size: 14px;
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+QComboBox#comboBox_form::down-arrow {
+    width: 12px;
+    height: 12px;
+}
+
+
+/* Copy & Insert */
+QPushButton#pushButton_Copy,
+QPushButton#pushButton_Insert {
+    border-radius: 8px;
+    font-size: 18px;
+    padding: 1px;
+}
+
+
+/* History */
+QPushButton#pushButton_History {
+    border-radius: 6px;
+    font-size: 14px;
+    padding: 1px;
+}
+
+/* Theme */
+QPushButton#pushButton_Theme {
+    border-radius: 6px;
+    font-size: 14px;
+    padding: 1px;
+}

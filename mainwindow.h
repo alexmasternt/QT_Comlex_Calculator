@@ -48,8 +48,15 @@ private slots:
     void updateResultForm(); ///< Переключение формы результата
 
 
+    void on_pushButton_Theme_clicked();
+
 private:
     Ui::MainWindow *ui;
+
+    bool isDarkTheme = true;
+
+    void loadTheme(const QString &themeName);
+
     ExpressionParser parser; ///< Парсер выражений
 
     void connectSignals(); ///< Соединение сигналов и слотов
