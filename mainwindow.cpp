@@ -212,7 +212,7 @@ void MainWindow::updateResultForm()
     // Автоматическая подгонка размера шрифта
     QFont font = ui->resultLine->font();
     int fontSize = font.pointSize();
-    //int fontSize = 30;
+    // int fontSize = 30;
     QFontMetrics fm(font);
 
     int textWidth = fm.horizontalAdvance(output);
@@ -227,14 +227,18 @@ void MainWindow::updateResultForm()
     }
 
     // если текст влезает с запасом, возвращаем размер к 30
-if (textWidth < availableWidth * 0.7 && fontSize < 30) {
-    fontSize = 30;
-    font.setPointSize(fontSize);
-    ui->resultLine->setFont(font);
-}
+    if (textWidth < availableWidth * 0.7 && fontSize < 30)
+    {
+        fontSize = 30;
+        font.setPointSize(fontSize);
+        ui->resultLine->setFont(font);
+    }
 
-
     ui->resultLine->setFont(font);
+    if (isDarkTheme)
+        ui->resultLine->setStyleSheet("color: white;");
+    else
+        ui->resultLine->setStyleSheet("color: black;");
 }
 
 // Слот для вычисления выражения
@@ -463,4 +467,3 @@ void MainWindow::loadTheme(const QString &themeName)
         // Можно добавить fallback-стиль
     }
 }
-
