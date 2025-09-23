@@ -78,7 +78,7 @@ QPushButton#pushButton_Power:pressed {
 /* Кнопка "AC" */
 QPushButton#pushButton_AC {
     background-color: rgb(255, 3, 7);
-    border: 1px solid rgb(70, 70, 70); 
+    border: 1px solid rgb(70, 70, 70);
     color: rgb(255, 255, 255);
 }
 

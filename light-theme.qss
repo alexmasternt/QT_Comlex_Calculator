@@ -152,7 +152,8 @@ QPushButton#pushButton_decimal:pressed {
 
 /* "=" */
 QPushButton#btn_calculate {
-    background-color: #0078d7;   /* фирменный синий Windows */
+    background-color: #0078d7;
+    /* фирменный синий Windows */
     color: white;
 }
 
@@ -224,7 +225,7 @@ QPushButton#pushButton_History:pressed {
 
 /* Theme */
 QPushButton#pushButton_Theme {
-     background-color: rgb(240, 240, 240);
+    background-color: rgb(240, 240, 240);
     border: 1px solid rgb(180, 180, 180);
     color: rgb(20, 20, 20);
 }

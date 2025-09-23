@@ -17,7 +17,7 @@
 #include <QVBoxLayout>
 #include "expressionparser.h"
 #include "complexnumber.h"
-#include <optional>  // для std::optional
+#include <optional> // для std::optional
 
 QT_BEGIN_NAMESPACE
 namespace Ui
@@ -41,12 +41,10 @@ private slots:
     void onPlusMinusClicked(); ///< ±
     void onClearClicked();     ///< AC
     void onCalculateClicked(); ///< =
-    void onFunctionClicked();///< conj, arg, abs
+    void onFunctionClicked();  ///< conj, arg, abs
     void onDeleteClicked();
 
-
     void updateResultForm(); ///< Переключение формы результата
-
 
     void on_pushButton_Theme_clicked();
 
@@ -80,7 +78,6 @@ private:
     void insertExampleFromClipboard();
 
     QString normalizeExpression(const QString &expr);
-
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;

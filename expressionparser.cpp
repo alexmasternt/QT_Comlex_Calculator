@@ -205,9 +205,9 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
         else if (isOperator(token))
         {
             while (!ops.isEmpty() &&
-       (isOperator(ops.top()) || isFunction(ops.top())) &&
-       ((precedence(ops.top()) > precedence(token)) ||
-        (precedence(ops.top()) == precedence(token) && token != "^")))
+                   (isOperator(ops.top()) || isFunction(ops.top())) &&
+                   ((precedence(ops.top()) > precedence(token)) ||
+                    (precedence(ops.top()) == precedence(token) && token != "^")))
             {
                 output.append(ops.pop());
             }
@@ -394,7 +394,7 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
 // ---------------------- Вспомогательные ----------------------
 int ExpressionParser::precedence(const QString &op)
 {
-     if (op == "+" || op == "-")
+    if (op == "+" || op == "-")
         return 1;
     if (op == "*" || op == "/")
         return 2;

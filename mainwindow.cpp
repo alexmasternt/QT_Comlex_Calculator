@@ -31,17 +31,14 @@ MainWindow::MainWindow(QWidget *parent)
     loadTheme("dark"); // Загружаем темную тему по умолчанию
     ui->pushButton_Theme->setText("🌙");
 
-
-    connect(ui->expressionLine, &QLineEdit::textChanged, this, [this](const QString &text) {
+    connect(ui->expressionLine, &QLineEdit::textChanged, this, [this](const QString &text)
+            {
     QString norm = normalizeExpression(text);
     if (norm != text) {
         int pos = ui->expressionLine->cursorPosition();
         ui->expressionLine->setText(norm);
         ui->expressionLine->setCursorPosition(pos);
-    }
-});
-
-
+    } });
 }
 MainWindow::~MainWindow()
 {
@@ -86,8 +83,6 @@ void MainWindow::connectSignals()
     connect(ui->btn_calculate, &QPushButton::clicked, this, &MainWindow::onCalculateClicked);
 
     connect(ui->pushButton_Delete, &QPushButton::clicked, this, &MainWindow::onDeleteClicked);
-
-
 
     connect(ui->comboBox_form, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, &MainWindow::updateResultForm);
@@ -169,18 +164,18 @@ void MainWindow::onClearClicked()
 
 void MainWindow::onDeleteClicked()
 {
-qDebug() << "Delete clicked";
+    qDebug() << "Delete clicked";
 
     int cursorPos = ui->expressionLine->cursorPosition();
     QString text = ui->expressionLine->text();
 
-    if (cursorPos > 0) {
-        text.remove(cursorPos - 1, 1);              // удалить символ перед курсором
+    if (cursorPos > 0)
+    {
+        text.remove(cursorPos - 1, 1); // удалить символ перед курсором
         ui->expressionLine->setText(text);
         ui->expressionLine->setCursorPosition(cursorPos - 1); // вернуть курсор на позицию
     }
 }
-
 
 void MainWindow::updateResultForm()
 {
@@ -207,7 +202,8 @@ void MainWindow::updateResultForm()
     int textWidth = fm.horizontalAdvance(output);
     int availableWidth = ui->resultLine->width() - 6; // небольшой отступ
 
-    while (textWidth > availableWidth && fontSize > 6) {
+    while (textWidth > availableWidth && fontSize > 6)
+    {
         fontSize--;
         font.setPointSize(fontSize);
         fm = QFontMetrics(font);
@@ -261,7 +257,7 @@ void MainWindow::onCalculateClicked()
 // ---------------- ИНИЦИАЛИЗАЦИЯ ВИДВИЖНОГО ВИДЖЕТА С ТАБЛИЦЕЙ ----------------
 void MainWindow::initHistoryDock()
 {
-   dockHistory = new QDockWidget("История", this);
+    dockHistory = new QDockWidget("История", this);
     dockHistory->setFeatures(QDockWidget::NoDockWidgetFeatures);
     dockHistory->setFixedHeight(455);
 
@@ -278,11 +274,10 @@ void MainWindow::initHistoryDock()
 
     // Добавляем нейтральный светло-серый фон
     dockContent->setStyleSheet(
-        "background-color: rgb(220, 220, 220);"   // светло-серый фон
-        "color: rgb(30, 30, 30);"                 // тёмный текст для читаемости
+        "background-color: rgb(220, 220, 220);" // светло-серый фон
+        "color: rgb(30, 30, 30);"               // тёмный текст для читаемости
         "font-family: 'Segoe UI';"
-        "font-size: 14px;"
-    );
+        "font-size: 14px;");
 
     addDockWidget(Qt::BottomDockWidgetArea, dockHistory);
     dockHistory->hide();
@@ -402,13 +397,14 @@ QString MainWindow::normalizeExpression(const QString &expr)
     return normalized;
 }
 
-
 void MainWindow::on_pushButton_Theme_clicked()
 {
-    if (isDarkTheme) {
+    if (isDarkTheme)
+    {
         loadTheme("light");
     }
-    else {
+    else
+    {
         loadTheme("dark");
     }
 
@@ -417,7 +413,6 @@ void MainWindow::on_pushButton_Theme_clicked()
     // меняем текст на кнопке
     ui->pushButton_Theme->setText(isDarkTheme ? "☀️" : "🌙");
 }
-
 
 void MainWindow::loadTheme(const QString &themeName)
 {
@@ -428,20 +423,20 @@ void MainWindow::loadTheme(const QString &themeName)
     qDebug() << "Загружаем тему:" << path;
 
     QFile file(path);
-    if (file.open(QFile::ReadOnly | QFile::Text)) {
+    if (file.open(QFile::ReadOnly | QFile::Text))
+    {
         QTextStream stream(&file);
         QString styleSheet = stream.readAll();
         qApp->setStyleSheet(styleSheet);
         file.close();
         qDebug() << "Тема успешно загружена:" << themeName;
-    } else {
+    }
+    else
+    {
         qDebug() << "Ошибка загрузки темы:" << path << "Ошибка:" << file.errorString();
 
         // Fallback: используем встроенные стили
-        //QString fallbackStyle = getFallbackStyle(themeName);
-        //qApp->setStyleSheet(fallbackStyle);
-
-
+        // QString fallbackStyle = getFallbackStyle(themeName);
+        // qApp->setStyleSheet(fallbackStyle);
     }
 }
-

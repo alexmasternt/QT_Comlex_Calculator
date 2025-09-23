@@ -96,7 +96,8 @@ QString ComplexNumber::toString() const
 static QString formatNumber(double value)
 {
     // проверяем, целое ли число
-    if (qFuzzyCompare(value, static_cast<double>(static_cast<long long>(value)))) {
+    if (qFuzzyCompare(value, static_cast<double>(static_cast<long long>(value))))
+    {
         return QString::number(static_cast<long long>(value));
     }
     return QString::number(value, 'f', 2);
@@ -119,8 +120,8 @@ QString ComplexNumber::toTrigonometric() const
     double phi = std::atan2(imag, real);
 
     return QString("%1 (cos(%2) + i·sin(%2))")
-            .arg(formatNumber(r))
-            .arg(formatNumber(phi));
+        .arg(formatNumber(r))
+        .arg(formatNumber(phi));
 }
 
 QString ComplexNumber::toExponential() const
@@ -129,7 +130,6 @@ QString ComplexNumber::toExponential() const
     double phi = std::atan2(imag, real);
 
     return QString("%1·e^(i·%2)")
-            .arg(formatNumber(r))
-            .arg(formatNumber(phi));
+        .arg(formatNumber(r))
+        .arg(formatNumber(phi));
 }
-

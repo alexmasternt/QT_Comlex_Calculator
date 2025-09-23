@@ -37,10 +37,9 @@ public:
     // Вспомогательные
     QString toString() const; // строковое представление
 
-    QString toAlgebraic() const;       // a + bi
-    QString toTrigonometric() const;   // r(cos φ + i sin φ)
-    QString toExponential() const;     // r·e^(iφ)
-
+    QString toAlgebraic() const;     // a + bi
+    QString toTrigonometric() const; // r(cos φ + i sin φ)
+    QString toExponential() const;   // r·e^(iφ)
 };
 
 #endif // COMPLEXNUMBER_H
