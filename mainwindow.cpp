@@ -194,6 +194,8 @@ void MainWindow::updateResultForm()
     if (!lastResult.has_value())
         return;
 
+    ui->resultLine->setFont(QFont("Segoe UI Semibold", 30));
+
     QString output;
     QString form = ui->comboBox_form->currentText(); // Получаем выбранную форму
 
@@ -210,6 +212,7 @@ void MainWindow::updateResultForm()
     // Автоматическая подгонка размера шрифта
     QFont font = ui->resultLine->font();
     int fontSize = font.pointSize();
+    //int fontSize = 30;
     QFontMetrics fm(font);
 
     int textWidth = fm.horizontalAdvance(output);
@@ -222,6 +225,14 @@ void MainWindow::updateResultForm()
         fm = QFontMetrics(font);
         textWidth = fm.horizontalAdvance(output);
     }
+
+    // если текст влезает с запасом, возвращаем размер к 30
+if (textWidth < availableWidth * 0.7 && fontSize < 30) {
+    fontSize = 30;
+    font.setPointSize(fontSize);
+    ui->resultLine->setFont(font);
+}
+
 
     ui->resultLine->setFont(font);
 }
@@ -452,3 +463,4 @@ void MainWindow::loadTheme(const QString &themeName)
         // Можно добавить fallback-стиль
     }
 }
+

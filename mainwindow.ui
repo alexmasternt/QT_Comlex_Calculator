@@ -126,7 +126,7 @@ QLineEdit#expressionLine {
 
 QLineEdit#resultLine {
     font-family: &quot;Segoe UI&quot;;
-    font-size: 30px;
+
     border-radius: 6px;
     padding: 2px;
 }
@@ -1048,7 +1048,6 @@ QPushButton#pushButton_Theme {
         <property name="font">
          <font>
           <family>Segoe UI</family>
-          <pointsize>-1</pointsize>
           <bold>true</bold>
          </font>
         </property>
