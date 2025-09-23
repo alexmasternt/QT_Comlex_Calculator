@@ -131,6 +131,10 @@ void MainWindow::onFunctionClicked()
     // Преобразуем текст кнопки в стандартное имя функции для парсера
     if (func == "|z|")
         func = "abs";
+    else if (func == "arg(z)")
+        func = "arg";
+    else if (func == "conj(z)")
+        func = "conj";
     else
         func = func.toLower();
     ui->expressionLine->insert(func + "("); // Вставляем функцию
