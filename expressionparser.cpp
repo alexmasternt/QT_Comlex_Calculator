@@ -10,22 +10,25 @@
 #include <QDebug>
 #include <cmath>
 
-// Конструктор
+// Конструктор класса ExpressionParser
 ExpressionParser::ExpressionParser() {}
 
-// ---------------------- Главный метод ----------------------
+// Главный метод: вычисляет выражение и возвращает результат как комплексное число
 ComplexNumber ExpressionParser::evaluate(const QString &expression)
 {
+    // Разбиваем строку на токены
     QStringList tokens = tokenize(expression);
+    // Переводим токены в обратную польскую запись (ОПЗ)
     QStringList rpn = toRPN(tokens);
 
     qDebug() << "Tokens:" << tokens;
     qDebug() << "RPN:" << rpn;
 
+    // Вычисляем результат по ОПЗ
     return evalRPN(rpn);
 }
 
-// ---------------------- Разбиение строки на токены ----------------------
+// Разбивает входную строку выражения на токены
 QStringList ExpressionParser::tokenize(const QString &expr)
 {
     QString input = expr;
@@ -37,7 +40,7 @@ QStringList ExpressionParser::tokenize(const QString &expr)
     {
         QChar c = input[i];
 
-        // ------------------- число -------------------
+        // Если символ — цифра или точка, собираем число
         if (c.isDigit() || c == '.')
         {
             QString num;
@@ -45,7 +48,7 @@ QStringList ExpressionParser::tokenize(const QString &expr)
             while (j < input.size() && (input[j].isDigit() || input[j] == '.'))
                 num.append(input[j++]);
 
-            // проверка: 2i → 2 * i
+            // Проверка: если после числа стоит 'i', это мнимая часть (например, 2i)
             if (j < input.size() && input[j] == 'i')
             {
                 tokens.append(num);
@@ -62,7 +65,7 @@ QStringList ExpressionParser::tokenize(const QString &expr)
             continue;
         }
 
-        // ------------------- функции и буквы -------------------
+        // Если символ — буква, собираем слово (функция или переменная)
         if (c.isLetter())
         {
             QString word;
@@ -74,7 +77,7 @@ QStringList ExpressionParser::tokenize(const QString &expr)
 
             if (word == "i")
             {
-                // если перед i было число или ')', вставляем *
+                // Если перед i было число или ')', вставляем умножение
                 if (!tokens.isEmpty())
                 {
                     QString last = tokens.last();
@@ -96,10 +99,10 @@ QStringList ExpressionParser::tokenize(const QString &expr)
             continue;
         }
 
-        // ------------------- скобки -------------------
+        // Обработка открывающей скобки
         if (c == '(')
         {
-            // если перед '(' было число, i или ')', вставляем *
+            // Если перед '(' было число, i или ')', вставляем умножение
             if (!tokens.isEmpty())
             {
                 QString last = tokens.last();
@@ -110,13 +113,14 @@ QStringList ExpressionParser::tokenize(const QString &expr)
             continue;
         }
 
+        // Обработка закрывающей скобки
         if (c == ')')
         {
             tokens.append(")");
             continue;
         }
 
-        // ------------------- унарный + и - -------------------
+        // Обработка унарного + и -
         if ((c == '+' || c == '-') && (i == 0 || tokens.last() == "(" || isOperator(tokens.last())))
         {
             if (i + 1 < input.size() && input[i + 1] == 'i')
@@ -133,7 +137,7 @@ QStringList ExpressionParser::tokenize(const QString &expr)
             }
             else
             {
-                // число со знаком
+                // Число со знаком
                 QString num;
                 num.append(c);
                 int j = i + 1;
@@ -148,10 +152,10 @@ QStringList ExpressionParser::tokenize(const QString &expr)
                 }
                 else
                 {
-                    // унарный + просто игнорируем
+                    // Унарный + просто игнорируем
                     if (c == '+')
                         continue;
-                    // унарный минус перед скобкой → 0 - (...)
+                    // Унарный минус перед скобкой → 0 - (...)
                     tokens.append("0");
                     tokens.append("-");
                     continue;
@@ -159,21 +163,21 @@ QStringList ExpressionParser::tokenize(const QString &expr)
             }
         }
 
-        // ------------------- бинарные операторы -------------------
+        // Обработка бинарных операторов
         if (isOperator(QString(c)))
         {
             tokens.append(QString(c));
             continue;
         }
 
-        // ------------------- неизвестный символ -------------------
+        // Неизвестный символ — добавляем как есть
         tokens.append(QString(c));
     }
 
     return tokens;
 }
 
-// ---------------------- Вспомогательная: является ли токеном вида "2i", "-i", "+3.5i" ----------------------
+// Проверяет, является ли токен мнимым литералом (например, "2i", "-i", "+3.5i")
 bool ExpressionParser::isImaginaryLiteral(const QString &token)
 {
     if (!token.endsWith('i'))
@@ -186,7 +190,7 @@ bool ExpressionParser::isImaginaryLiteral(const QString &token)
     return ok;
 }
 
-// ---------------------- Перевод в обратную польскую запись ----------------------
+// Переводит список токенов в обратную польскую запись (ОПЗ) с помощью алгоритма сортировочной станции
 QStringList ExpressionParser::toRPN(const QStringList &tokens)
 {
     QStringList output;
@@ -194,14 +198,17 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
 
     for (const QString &token : tokens)
     {
+        // Если токен — число, i или мнимый литерал, добавляем в выход
         if (isNumber(token) || token == "i" || isImaginaryLiteral(token))
         {
             output.append(token);
         }
+        // Если токен — функция, кладём в стек
         else if (isFunction(token))
         {
             ops.push(token);
         }
+        // Если токен — оператор, обрабатываем приоритеты
         else if (isOperator(token))
         {
             while (!ops.isEmpty() &&
@@ -213,10 +220,12 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
             }
             ops.push(token);
         }
+        // Если токен — открывающая скобка, кладём в стек
         else if (token == "(")
         {
             ops.push(token);
         }
+        // Если токен — закрывающая скобка, извлекаем из стека до открывающей
         else if (token == ")")
         {
             while (!ops.isEmpty() && ops.top() != "(")
@@ -226,6 +235,7 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
             if (!ops.isEmpty() && ops.top() == "(")
                 ops.pop();
 
+            // Если после скобки функция — извлекаем её
             if (!ops.isEmpty() && isFunction(ops.top()))
             {
                 output.append(ops.pop());
@@ -233,11 +243,12 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
         }
         else
         {
-            // неизвестный токен — просто добавим (или можно логировать)
+            // Неизвестный токен — просто добавим
             output.append(token);
         }
     }
 
+    // Выталкиваем оставшиеся элементы из стека
     while (!ops.isEmpty())
     {
         output.append(ops.pop());
@@ -245,24 +256,17 @@ QStringList ExpressionParser::toRPN(const QStringList &tokens)
 
     return output;
 }
-// ---------------------- Вспомогательная: возведение в степень для комплексных чисел ----------------------
-// Реализовано через полярную форму: если a = r * e^{iθ}, b = u + iv, то
-// a^b = exp(b * ln(a)) = exp(u ln r - v θ) * e^{i(v ln r + u θ})
+
+// Возведение комплексного числа в степень другого комплексного числа через полярную форму
 static ComplexNumber powComplex(const ComplexNumber &a, const ComplexNumber &b)
 {
-    // special cases
     double r = a.modulus();
     const double EPS = 1e-15;
 
-    // если a == 0
+    // Если основание равно 0
     if (r <= EPS)
     {
-        // 0^b — корректно только для положительных вещественных b
-        // если b чисто вещественное и >0 => 0
-        // если b == 0 => 1 (0^0 трактуем как 1 здесь)
-        // иначе — неопределено -> вернуть NaN
         double bre = 0.0, bim = 0.0;
-        // предполагаем, что ComplexNumber имеет accessors real() и imag()
         bre = b.real;
         bim = b.imag;
         if (std::abs(bim) < EPS)
@@ -270,9 +274,9 @@ static ComplexNumber powComplex(const ComplexNumber &a, const ComplexNumber &b)
             if (bre > 0.0)
                 return ComplexNumber(0.0, 0.0);
             if (bre == 0.0)
-                return ComplexNumber(1.0, 0.0); // 0^0 -> 1 (определение по соглашению)
+                return ComplexNumber(1.0, 0.0); // 0^0 трактуем как 1
         }
-        // иначе неопределено
+        // Иначе — неопределено
         return ComplexNumber(std::numeric_limits<double>::quiet_NaN(),
                              std::numeric_limits<double>::quiet_NaN());
     }
@@ -292,14 +296,14 @@ static ComplexNumber powComplex(const ComplexNumber &a, const ComplexNumber &b)
     return ComplexNumber(re, im);
 }
 
-// ---------------------- Вычисление ОПЗ ----------------------
+// Вычисляет выражение, представленное в обратной польской записи (ОПЗ)
 ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
 {
     QStack<ComplexNumber> stack;
 
     for (const QString &token : rpn)
     {
-        // обычное число
+        // Если токен — обычное число
         if (isNumber(token))
         {
             bool ok = false;
@@ -311,12 +315,12 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
             }
             stack.push(ComplexNumber(v, 0.0));
         }
-        // просто i
+        // Если токен — просто i
         else if (token == "i")
         {
             stack.push(ComplexNumber(0.0, 1.0));
         }
-        // числа с i (5i, -i, +i)
+        // Если токен — мнимый литерал (например, 5i, -i)
         else if (isImaginaryLiteral(token))
         {
             QString coef = token.left(token.size() - 1); // убрать 'i'
@@ -329,7 +333,7 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
                 c = coef.toDouble();
             stack.push(ComplexNumber(0.0, c));
         }
-        // операторы
+        // Если токен — оператор
         else if (isOperator(token))
         {
             if (stack.size() < 2)
@@ -363,8 +367,7 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
 
             stack.push(result);
         }
-
-        // функции
+        // Если токен — функция
         else if (isFunction(token))
         {
             if (stack.isEmpty())
@@ -391,7 +394,7 @@ ComplexNumber ExpressionParser::evalRPN(const QStringList &rpn)
     return stack.top();
 }
 
-// ---------------------- Вспомогательные ----------------------
+// Возвращает приоритет оператора или функции
 int ExpressionParser::precedence(const QString &op)
 {
     if (op == "+" || op == "-")
@@ -405,11 +408,13 @@ int ExpressionParser::precedence(const QString &op)
     return 0;
 }
 
+// Проверяет, является ли токен оператором
 bool ExpressionParser::isOperator(const QString &token)
 {
     return token == "+" || token == "-" || token == "*" || token == "/" || token == "^";
 }
 
+// Проверяет, является ли токен числом
 bool ExpressionParser::isNumber(const QString &token)
 {
     bool ok;
@@ -417,12 +422,13 @@ bool ExpressionParser::isNumber(const QString &token)
     return ok;
 }
 
+// Проверяет, является ли токен функцией
 bool ExpressionParser::isFunction(const QString &token)
 {
     return token == "abs" || token == "conj" || token == "arg";
 }
 
-// ---------------------- Применение функций ----------------------
+// Применяет функцию к комплексному числу
 ComplexNumber ExpressionParser::applyFunction(const QString &func, const ComplexNumber &a)
 {
     if (func == "abs")

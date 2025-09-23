@@ -7,47 +7,50 @@
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
-#include "expressionparser.h" // на случай, если нужен тип
-#include "complexnumber.h"    // тоже на случай
+#include "expressionparser.h"
+#include "complexnumber.h"
 #include <QMessageBox>
 #include <QDebug>
-#include <cmath> // для std::isnan
+#include <cmath>
 #include <QFile>
-
 #include <QClipboard>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QLineEdit>
 
+// Конструктор главного окна
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow)
 {
-    ui->setupUi(this);
-    connectSignals();
-    initHistoryDock();
+    ui->setupUi(this); // Инициализация UI
+    connectSignals();  // Подключение сигналов к слотам
+    initHistoryDock(); // Инициализация док-виджета истории
 
-    // resultLine только для отображения
-    ui->resultLine->setReadOnly(true);
-    loadTheme("dark"); // Загружаем темную тему по умолчанию
-    ui->pushButton_Theme->setText("🌙");
+    ui->resultLine->setReadOnly(true);   // Строка результата только для чтения
+    loadTheme("dark");                   // Загружаем темную тему по умолчанию
+    ui->pushButton_Theme->setText("🌙"); // Иконка темы
 
+    // Автоматическая нормализация выражения при изменении текста
     connect(ui->expressionLine, &QLineEdit::textChanged, this, [this](const QString &text)
             {
-    QString norm = normalizeExpression(text);
-    if (norm != text) {
-        int pos = ui->expressionLine->cursorPosition();
-        ui->expressionLine->setText(norm);
-        ui->expressionLine->setCursorPosition(pos);
-    } });
+        QString norm = normalizeExpression(text);
+        if (norm != text) {
+            int pos = ui->expressionLine->cursorPosition();
+            ui->expressionLine->setText(norm);
+            ui->expressionLine->setCursorPosition(pos);
+        } });
 }
+
+// Деструктор главного окна
 MainWindow::~MainWindow()
 {
     delete ui;
 }
 
+// Подключение сигналов к соответствующим слотам
 void MainWindow::connectSignals()
 {
-    // Цифры и "i"
+    // Сигналы для цифровых кнопок и "i"
     connect(ui->pushButton_0, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
     connect(ui->pushButton_1, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
     connect(ui->pushButton_2, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
@@ -60,7 +63,7 @@ void MainWindow::connectSignals()
     connect(ui->pushButton_9, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
     connect(ui->pushButton_i, &QPushButton::clicked, this, &MainWindow::onDigitClicked);
 
-    // Операторы
+    // Сигналы для операторов
     connect(ui->pushButton_Plus, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
     connect(ui->pushButton_Minus, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
     connect(ui->pushButton_Multiplication, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
@@ -69,77 +72,83 @@ void MainWindow::connectSignals()
     connect(ui->pushButton_leftBracket, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
     connect(ui->pushButton_rightBracket, &QPushButton::clicked, this, &MainWindow::onOperatorClicked);
 
-    // Функции
+    // Сигналы для функций
     connect(ui->pushButton_Modulus, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
     connect(ui->pushButton_Conjugate, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
     connect(ui->pushButton_Argument, &QPushButton::clicked, this, &MainWindow::onFunctionClicked);
 
-    // Дополнительно
+    // Дополнительные сигналы
     connect(ui->pushButton_decimal, &QPushButton::clicked, this, &MainWindow::onDecimalClicked);
     connect(ui->pushButton_PlusMinus, &QPushButton::clicked, this, &MainWindow::onPlusMinusClicked);
 
-    // Очистка и вычисление
+    // Сигналы для очистки и вычисления
     connect(ui->pushButton_AC, &QPushButton::clicked, this, &MainWindow::onClearClicked);
     connect(ui->btn_calculate, &QPushButton::clicked, this, &MainWindow::onCalculateClicked);
 
     connect(ui->pushButton_Delete, &QPushButton::clicked, this, &MainWindow::onDeleteClicked);
 
+    // Сигнал для смены формы результата
     connect(ui->comboBox_form, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, &MainWindow::updateResultForm);
 
+    // Сигнал для показа/скрытия истории
     connect(ui->pushButton_History, &QPushButton::clicked, this, [=]()
             {
         if(dockHistory) dockHistory->setVisible(!dockHistory->isVisible()); });
 
+    // Сигналы для копирования и вставки
     connect(ui->pushButton_Copy, &QPushButton::clicked, this, &MainWindow::copyResultToClipboard);
     connect(ui->pushButton_Insert, &QPushButton::clicked, this, &MainWindow::insertExampleFromClipboard);
 }
 
-// ------------------ Слоты ------------------
-
+// Слот для обработки нажатия цифровых кнопок и "i"
 void MainWindow::onDigitClicked()
 {
-    QPushButton *button = qobject_cast<QPushButton *>(sender());
+    QPushButton *button = qobject_cast<QPushButton *>(sender()); // Получаем кнопку
     if (!button)
         return;
-    ui->expressionLine->insert(button->text());
+    ui->expressionLine->insert(button->text()); // Вставляем текст кнопки
 }
 
+// Слот для обработки нажатия операторов
 void MainWindow::onOperatorClicked()
 {
     QPushButton *button = qobject_cast<QPushButton *>(sender());
     if (!button)
         return;
-    ui->expressionLine->insert(button->text());
+    ui->expressionLine->insert(button->text()); // Вставляем оператор
 }
 
+// Слот для обработки нажатия кнопок функций
 void MainWindow::onFunctionClicked()
 {
-    QPushButton *button = qobject_cast<QPushButton *>(sender()); //
+    QPushButton *button = qobject_cast<QPushButton *>(sender());
     if (!button)
         return;
 
-    QString func = button->text(); // "conj", "arg", "|z|"
+    QString func = button->text(); // Получаем текст кнопки
 
     // Преобразуем текст кнопки в стандартное имя функции для парсера
     if (func == "|z|")
         func = "abs";
     else
         func = func.toLower();
-    ui->expressionLine->insert(func + "(");
+    ui->expressionLine->insert(func + "("); // Вставляем функцию
 }
 
+// Слот для обработки нажатия кнопки десятичной точки
 void MainWindow::onDecimalClicked()
 {
-    ui->expressionLine->insert(".");
+    ui->expressionLine->insert("."); // Вставляем точку
 }
 
+// Слот для обработки нажатия кнопки смены знака
 void MainWindow::onPlusMinusClicked()
 {
     QString text = ui->expressionLine->text();
     if (text.isEmpty())
     {
-        ui->expressionLine->setText("-");
+        ui->expressionLine->setText("-"); // Если строка пуста, просто вставляем минус
         return;
     }
 
@@ -149,19 +158,21 @@ void MainWindow::onPlusMinusClicked()
         i--;
 
     if (i >= 0 && text[i] == '-')
-        text.remove(i, 1);
+        text.remove(i, 1); // Удаляем минус
     else
-        text.insert(i + 1, "-");
+        text.insert(i + 1, "-"); // Вставляем минус
 
     ui->expressionLine->setText(text);
 }
 
+// Слот для очистки выражения и результата
 void MainWindow::onClearClicked()
 {
-    ui->expressionLine->clear();
-    ui->resultLine->clear();
+    ui->expressionLine->clear(); // Очищаем строку выражения
+    ui->resultLine->clear();     // Очищаем строку результата
 }
 
+// Слот для удаления символа перед курсором
 void MainWindow::onDeleteClicked()
 {
     qDebug() << "Delete clicked";
@@ -171,20 +182,22 @@ void MainWindow::onDeleteClicked()
 
     if (cursorPos > 0)
     {
-        text.remove(cursorPos - 1, 1); // удалить символ перед курсором
+        text.remove(cursorPos - 1, 1); // Удаляем символ перед курсором
         ui->expressionLine->setText(text);
-        ui->expressionLine->setCursorPosition(cursorPos - 1); // вернуть курсор на позицию
+        ui->expressionLine->setCursorPosition(cursorPos - 1); // Возвращаем курсор
     }
 }
 
+// Слот для обновления формы отображения результата
 void MainWindow::updateResultForm()
 {
     if (!lastResult.has_value())
         return;
 
     QString output;
-    QString form = ui->comboBox_form->currentText();
+    QString form = ui->comboBox_form->currentText(); // Получаем выбранную форму
 
+    // Форматируем результат в выбранной форме
     if (form == "Алгебраическая")
         output = lastResult->toAlgebraic();
     else if (form == "Тригонометрическая")
@@ -192,9 +205,9 @@ void MainWindow::updateResultForm()
     else if (form == "Показательная")
         output = lastResult->toExponential();
 
-    ui->resultLine->setText(output);
+    ui->resultLine->setText(output); // Отображаем результат
 
-    // === Автоматическое подгонка шрифта ===
+    // Автоматическая подгонка размера шрифта
     QFont font = ui->resultLine->font();
     int fontSize = font.pointSize();
     QFontMetrics fm(font);
@@ -213,6 +226,7 @@ void MainWindow::updateResultForm()
     ui->resultLine->setFont(font);
 }
 
+// Слот для вычисления выражения
 void MainWindow::onCalculateClicked()
 {
     QString expression = ui->expressionLine->text();
@@ -220,26 +234,24 @@ void MainWindow::onCalculateClicked()
 
     try
     {
-        // --- 1) Вычисляем результат через ExpressionParser
+        // Вычисляем результат через ExpressionParser
         ComplexNumber result = parser.evaluate(expression);
 
-        // --- 2) Проверка на NaN
+        // Проверка на NaN
         if (std::isnan(result.real) || std::isnan(result.imag))
         {
             ui->resultLine->setStyleSheet("color: red; font-size: 14px;");
             ui->resultLine->setText("Ошибка в выражении");
             qDebug() << "[DEBUG] Result is NaN";
-            lastResult.reset(); // очищаем прошлый результат
+            lastResult.reset(); // Очищаем прошлый результат
             return;
         }
 
-        // --- 3) Сохраняем результат для последующего обновления формы
-        lastResult = result;
+        lastResult = result; // Сохраняем результат
 
-        // --- 4) Обновляем отображение в выбранной форме
-        updateResultForm();
+        updateResultForm(); // Обновляем отображение
 
-        // --- 5) Отладка
+        // Отладочная информация
         qDebug() << "[DEBUG] Parsed result real =" << result.real << " imag =" << result.imag;
         qDebug() << "[DEBUG] Displayed output =" << ui->resultLine->text();
     }
@@ -247,14 +259,13 @@ void MainWindow::onCalculateClicked()
     {
         QMessageBox::warning(this, "Ошибка", ex.what());
         qDebug() << "[DEBUG] Exception:" << ex.what();
-        lastResult.reset(); // очищаем прошлый результат
+        lastResult.reset(); // Очищаем прошлый результат
     }
 
-    // --- 6) Добавляем в историю
-    addHistoryRecord(expression, ui->resultLine->text());
+    addHistoryRecord(expression, ui->resultLine->text()); // Добавляем в историю
 }
 
-// ---------------- ИНИЦИАЛИЗАЦИЯ ВИДВИЖНОГО ВИДЖЕТА С ТАБЛИЦЕЙ ----------------
+// Инициализация док-виджета истории
 void MainWindow::initHistoryDock()
 {
     dockHistory = new QDockWidget("История", this);
@@ -272,20 +283,20 @@ void MainWindow::initHistoryDock()
     dockContent->setLayout(dockLayout);
     dockHistory->setWidget(dockContent);
 
-    // Добавляем нейтральный светло-серый фон
+    // Светло-серый фон для истории
     dockContent->setStyleSheet(
-        "background-color: rgb(220, 220, 220);" // светло-серый фон
-        "color: rgb(30, 30, 30);"               // тёмный текст для читаемости
+        "background-color: rgb(220, 220, 220);"
+        "color: rgb(30, 30, 30);"
         "font-family: 'Segoe UI';"
         "font-size: 14px;");
 
     addDockWidget(Qt::BottomDockWidgetArea, dockHistory);
     dockHistory->hide();
 
-    qApp->installEventFilter(this);
+    qApp->installEventFilter(this); // Устанавливаем фильтр событий
 }
 
-// ---------------- ДОБАВЛЕНИЕ ЗАПИСИ ----------------
+// Добавление записи в историю
 void MainWindow::addHistoryRecord(const QString &expression, const QString &result)
 {
     if (!tableHistory)
@@ -316,9 +327,10 @@ void MainWindow::addHistoryRecord(const QString &expression, const QString &resu
     int row = tableHistory->rowCount();
     tableHistory->insertRow(row);
 
-    tableHistory->setItem(row, 0, new QTableWidgetItem(expression));
-    tableHistory->setItem(row, 1, new QTableWidgetItem(result));
+    tableHistory->setItem(row, 0, new QTableWidgetItem(expression)); // Выражение
+    tableHistory->setItem(row, 1, new QTableWidgetItem(result));     // Результат
 
+    // Кнопки для копирования и вставки
     QWidget *buttonsWidget = new QWidget();
     QHBoxLayout *layout = new QHBoxLayout(buttonsWidget);
     layout->setContentsMargins(0, 0, 0, 0);
@@ -344,6 +356,7 @@ void MainWindow::addHistoryRecord(const QString &expression, const QString &resu
     clearHistoryButton->show();
 }
 
+// Фильтр событий для скрытия истории при клике вне док-виджета
 bool MainWindow::eventFilter(QObject *obj, QEvent *event)
 {
     if (dockHistory && dockHistory->isVisible())
@@ -361,20 +374,21 @@ bool MainWindow::eventFilter(QObject *obj, QEvent *event)
     return QMainWindow::eventFilter(obj, event);
 }
 
-// Слот для копирования результата
+// Слот для копирования результата в буфер обмена
 void MainWindow::copyResultToClipboard()
 {
     QClipboard *clipboard = QGuiApplication::clipboard();
     clipboard->setText(ui->resultLine->text());
 }
 
-// Слот для вставки примера из буфера
+// Слот для вставки выражения из буфера обмена
 void MainWindow::insertExampleFromClipboard()
 {
     QClipboard *clipboard = QGuiApplication::clipboard();
     ui->expressionLine->setText(clipboard->text());
 }
 
+// Нормализация выражения: удаление лишних операторов и комбинаций
 QString MainWindow::normalizeExpression(const QString &expr)
 {
     if (expr.isEmpty())
@@ -382,21 +396,22 @@ QString MainWindow::normalizeExpression(const QString &expr)
 
     QString normalized = expr;
 
-    // --- 1) Заменяем несколько подряд идущих операторов на последний
+    // Заменяем несколько подряд идущих операторов на последний
     QRegularExpression re("([+\\-*/]){2,}");
     normalized.replace(re, "\\1");
 
-    // --- 2) Убираем комбинации вида "+-" или "-+" → оставляем только "-"
+    // Убираем комбинации "+-" или "-+"
     normalized.replace("+-", "-");
     normalized.replace("-+", "-");
 
-    // --- 3) Убираем комбинации вида "++" или "--" → превращаем в "+"
+    // Убираем комбинации "++" или "--"
     normalized.replace("++", "+");
     normalized.replace("--", "+");
 
     return normalized;
 }
 
+// Слот для смены темы оформления
 void MainWindow::on_pushButton_Theme_clicked()
 {
     if (isDarkTheme)
@@ -410,15 +425,15 @@ void MainWindow::on_pushButton_Theme_clicked()
 
     isDarkTheme = !isDarkTheme;
 
-    // меняем текст на кнопке
+    // Меняем иконку на кнопке
     ui->pushButton_Theme->setText(isDarkTheme ? "☀️" : "🌙");
 }
 
+// Загрузка темы оформления из файла
 void MainWindow::loadTheme(const QString &themeName)
 {
-    // Файлы лежат рядом с исполняемым файлом в build директории
     QString fileName = themeName + "-theme.qss";
-    QString path = fileName; // Или полный путь, если нужно
+    QString path = fileName;
 
     qDebug() << "Загружаем тему:" << path;
 
@@ -434,9 +449,6 @@ void MainWindow::loadTheme(const QString &themeName)
     else
     {
         qDebug() << "Ошибка загрузки темы:" << path << "Ошибка:" << file.errorString();
-
-        // Fallback: используем встроенные стили
-        // QString fallbackStyle = getFallbackStyle(themeName);
-        // qApp->setStyleSheet(fallbackStyle);
+        // Можно добавить fallback-стиль
     }
 }

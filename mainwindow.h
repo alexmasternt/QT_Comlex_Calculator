@@ -11,7 +11,7 @@
 #include <QMainWindow>
 #include <QLineEdit>
 #include <QPushButton>
-#include <Qlabel>
+#include <QLabel>
 #include <QTableWidget>
 #include <QDockWidget>
 #include <QVBoxLayout>
@@ -31,56 +31,53 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit MainWindow(QWidget *parent = nullptr);
-    ~MainWindow();
+    explicit MainWindow(QWidget *parent = nullptr); // Конструктор главного окна
+    ~MainWindow();                                  // Деструктор главного окна
 
 private slots:
-    void onDigitClicked();     ///< Цифры 0–9
-    void onOperatorClicked();  ///< + - * /
-    void onDecimalClicked();   ///< .
-    void onPlusMinusClicked(); ///< ±
-    void onClearClicked();     ///< AC
-    void onCalculateClicked(); ///< =
-    void onFunctionClicked();  ///< conj, arg, abs
-    void onDeleteClicked();
+    void onDigitClicked();     // Обработка нажатия цифровых кнопок (0–9, i)
+    void onOperatorClicked();  // Обработка нажатия операторов (+, -, *, /, ^, скобки)
+    void onDecimalClicked();   // Обработка нажатия кнопки десятичной точки
+    void onPlusMinusClicked(); // Обработка нажатия кнопки смены знака
+    void onClearClicked();     // Обработка нажатия кнопки очистки (AC)
+    void onCalculateClicked(); // Обработка нажатия кнопки вычисления (=)
+    void onFunctionClicked();  // Обработка нажатия кнопок функций (conj, arg, abs)
+    void onDeleteClicked();    // Обработка нажатия кнопки удаления символа
 
-    void updateResultForm(); ///< Переключение формы результата
+    void updateResultForm(); // Переключение формы отображения результата
 
-    void on_pushButton_Theme_clicked();
+    void on_pushButton_Theme_clicked(); // Обработка нажатия кнопки смены темы
 
 private:
-    Ui::MainWindow *ui;
+    Ui::MainWindow *ui; // Указатель на UI
 
-    bool isDarkTheme = true;
+    bool isDarkTheme = true; // Флаг текущей темы оформления
 
-    void loadTheme(const QString &themeName);
+    void loadTheme(const QString &themeName); // Загрузка темы оформления
 
-    ExpressionParser parser; ///< Парсер выражений
+    ExpressionParser parser; // Парсер выражений
 
-    void connectSignals(); ///< Соединение сигналов и слотов
+    void connectSignals(); // Подключение сигналов к слотам
 
-    // Хранит последний вычисленный результат
-    std::optional<ComplexNumber> lastResult;
+    std::optional<ComplexNumber> lastResult; // Хранит последний вычисленный результат
 
-    // Инициализация таблицы истории
-    void initHistoryDock();
+    void initHistoryDock(); // Инициализация док-виджета истории
 
-    // Добавление записи в историю
-    void addHistoryRecord(const QString &expression, const QString &result);
+    void addHistoryRecord(const QString &expression, const QString &result); // Добавление записи в историю
 
-    QDockWidget *dockHistory = nullptr;
-    QTableWidget *tableHistory = nullptr;
-    QLabel *emptyHistoryLabel = nullptr;
-    QPushButton *clearHistoryButton = nullptr;
-    QVBoxLayout *dockLayout = nullptr;
+    QDockWidget *dockHistory = nullptr;        // Док-виджет истории
+    QTableWidget *tableHistory = nullptr;      // Таблица истории
+    QLabel *emptyHistoryLabel = nullptr;       // Надпись для пустой истории
+    QPushButton *clearHistoryButton = nullptr; // Кнопка очистки истории
+    QVBoxLayout *dockLayout = nullptr;         // Layout для док-виджета
 
-    void copyResultToClipboard();
-    void insertExampleFromClipboard();
+    void copyResultToClipboard();      // Копирование результата в буфер обмена
+    void insertExampleFromClipboard(); // Вставка выражения из буфера обмена
 
-    QString normalizeExpression(const QString &expr);
+    QString normalizeExpression(const QString &expr); // Нормализация выражения
 
 protected:
-    bool eventFilter(QObject *obj, QEvent *event) override;
+    bool eventFilter(QObject *obj, QEvent *event) override; // Фильтр событий для скрытия истории
 };
 
 #endif // MAINWINDOW_H
