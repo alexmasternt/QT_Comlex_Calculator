@@ -28,7 +28,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     ui->resultLine->setReadOnly(true);   // Строка результата только для чтения
     loadTheme("dark");                   // Загружаем темную тему по умолчанию
-    ui->pushButton_Theme->setText("🌙"); // Иконка темы
+    ui->pushButton_Theme->setText("☀"); // Иконка темы
 
     connect(ui->expressionLine, &QLineEdit::returnPressed,
         this, &MainWindow::onCalculateClicked);
@@ -450,6 +450,11 @@ void MainWindow::on_pushButton_Theme_clicked()
 
     // Меняем иконку на кнопке
     ui->pushButton_Theme->setText(isDarkTheme ? "☀️" : "🌙");
+
+     // Меняем подсказку
+    ui->pushButton_Theme->setToolTip(isDarkTheme
+                                     ? "Переключить на светлую тему"
+                                     : "Переключить на тёмную тему");
 }
 
 // Загрузка темы оформления из файла

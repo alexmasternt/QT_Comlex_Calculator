@@ -877,6 +877,9 @@ QPushButton#pushButton_Theme {
         <property name="cursor">
          <cursorShape>PointingHandCursor</cursorShape>
         </property>
+        <property name="toolTip">
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Переключить на светлую тему&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+        </property>
         <property name="text">
          <string>.</string>
         </property>
@@ -900,10 +903,10 @@ QPushButton#pushButton_Theme {
          <cursorShape>PointingHandCursor</cursorShape>
         </property>
         <property name="toolTip">
-         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt;&quot;&gt;Журнал истории&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;Посмотреть историю вычислений&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
         </property>
         <property name="text">
-         <string>History</string>
+         <string>Журнал истории</string>
         </property>
        </widget>
       </item>
@@ -1069,7 +1072,7 @@ QPushButton#pushButton_Theme {
      <x>0</x>
      <y>0</y>
      <width>349</width>
-     <height>25</height>
+     <height>21</height>
     </rect>
    </property>
   </widget>
