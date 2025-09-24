@@ -28,7 +28,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     ui->resultLine->setReadOnly(true);   // Строка результата только для чтения
     loadTheme("dark");                   // Загружаем темную тему по умолчанию
-    ui->pushButton_Theme->setText("☀"); // Иконка темы
+    ui->pushButton_Theme->setText("☀️"); // Иконка темы
 
     connect(ui->expressionLine, &QLineEdit::returnPressed,
         this, &MainWindow::onCalculateClicked);
@@ -243,10 +243,10 @@ void MainWindow::updateResultForm()
     }
 
     ui->resultLine->setFont(font);
-    if (isDarkTheme)
-        ui->resultLine->setStyleSheet("color: white;");
-    else
-        ui->resultLine->setStyleSheet("color: black;");
+    // if (isDarkTheme)
+    //     ui->resultLine->setStyleSheet("color: white;");
+    // else
+    //     ui->resultLine->setStyleSheet("color: black;");
 }
 
 // Слот для вычисления выражения
@@ -335,9 +335,9 @@ void MainWindow::addHistoryRecord(const QString &expression, const QString &resu
         tableHistory->setSelectionBehavior(QAbstractItemView::SelectRows);
 
         clearHistoryButton = new QPushButton("Очистить историю");
+        clearHistoryButton->setStyleSheet("bprder-radius: 6px; border: 2px solid rgb(100, 100, 100); ");
         clearHistoryButton->hide();
-        connect(clearHistoryButton, &QPushButton::clicked, this, [=]()
-                {
+        connect(clearHistoryButton, &QPushButton::clicked, this, [=](){
             delete tableHistory;
             tableHistory = nullptr;
             clearHistoryButton->hide();
@@ -360,8 +360,11 @@ void MainWindow::addHistoryRecord(const QString &expression, const QString &resu
 
     QPushButton *btnCopy = new QPushButton("⧉");
     btnCopy->setFixedSize(28, 24);
+    btnCopy->setToolTip( "Копировать результат");
     QPushButton *btnInsert = new QPushButton("↩");
     btnInsert->setFixedSize(28, 24);
+    btnInsert->setToolTip( "Вставить выражения в поле ввода");
+
 
     layout->addWidget(btnCopy);
     layout->addWidget(btnInsert);
@@ -477,6 +480,5 @@ void MainWindow::loadTheme(const QString &themeName)
     else
     {
         qDebug() << "Ошибка загрузки темы:" << path << "Ошибка:" << file.errorString();
-        // Можно добавить fallback-стиль
     }
 }
