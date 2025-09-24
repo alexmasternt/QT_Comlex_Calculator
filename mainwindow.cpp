@@ -30,6 +30,10 @@ MainWindow::MainWindow(QWidget *parent)
     loadTheme("dark");                   // Загружаем темную тему по умолчанию
     ui->pushButton_Theme->setText("🌙"); // Иконка темы
 
+    connect(ui->expressionLine, &QLineEdit::returnPressed,
+        this, &MainWindow::onCalculateClicked);
+
+
     // Автоматическая нормализация выражения при изменении текста
     connect(ui->expressionLine, &QLineEdit::textChanged, this, [this](const QString &text)
             {
