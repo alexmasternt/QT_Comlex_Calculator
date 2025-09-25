@@ -199,6 +199,7 @@ void MainWindow::onDeleteClicked()
 // Слот для обновления формы отображения результата
 void MainWindow::updateResultForm()
 {
+    ui->resultLine->setStyleSheet(""); // Сбросить стиль на стандартный
     if (!lastResult.has_value())
         return;
 
@@ -243,10 +244,7 @@ void MainWindow::updateResultForm()
     }
 
     ui->resultLine->setFont(font);
-    // if (isDarkTheme)
-    //     ui->resultLine->setStyleSheet("color: white;");
-    // else
-    //     ui->resultLine->setStyleSheet("color: black;");
+
 }
 
 // Слот для вычисления выражения
